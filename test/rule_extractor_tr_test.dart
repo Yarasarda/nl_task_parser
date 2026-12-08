@@ -769,6 +769,14 @@ void main() {
         notBefore: dt(2026, 11, 1),
         rrule: 'FREQ=MONTHLY;BYMONTHDAY=1',
       ),
+      // Tekrarlı pencere, bugün içinde: seri bu ayın 20'sinden.
+      Case(
+        'her ayın 20-28 arası aidat',
+        title: 'aidat',
+        start: dt(2026, 10, 20),
+        deadline: dt(2026, 10, 28, 23, 59),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=20',
+      ),
       Case(
         'pazartesiden cumaya kadar rapor',
         title: 'rapor',

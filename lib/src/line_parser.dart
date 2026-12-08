@@ -325,11 +325,10 @@ ExtractedTask? parseLine(String line, int base, DateTime now) {
         _eventWord.hasMatch(foldForMatch(remainder)) ||
         (dateTok!.rangeEvent ?? true);
     // Bugün aralığın içindeyse aralık bu ay / bu yıl: pencere bugünden,
-    // etkinlik kendi ilk gününden başlar. Tekrarda DTSTART kuralın günü.
-    if (recur == null) {
-      final open = _openRange(dateTok!.date!, range, now);
-      if (open != null) day = event ? open : dateOnly(now);
-    }
+    // etkinlik kendi ilk gününden başlar. Tekrarlı pencerede DTSTART bu
+    // dönemin ilk günü (bu ayın oluşumu da sayılsın).
+    final open = _openRange(dateTok!.date!, range, now);
+    if (open != null) day = event || recur != null ? open : dateOnly(now);
     final first = day;
     final last = resolveDate(range, first, null);
     if (last == null || last.isBefore(first)) {

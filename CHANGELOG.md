@@ -1,3 +1,8 @@
+## 0.2.1
+
+- Recurring work window (`her ayın 1-15 arası fatura`): when today is inside the window, the
+  series starts with the current period (`start` = this month's 1st), so this month counts too.
+
 ## 0.2.0
 
 - **Date ranges.** `ayın 1'i ile 15'i arasında`, `ayın 1-15 arası`, `pazartesiden cumaya kadar`,
