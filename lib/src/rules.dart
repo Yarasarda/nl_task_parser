@@ -24,11 +24,72 @@ const _wdSuf =
     r"(?:'?(?:ndan|nden|dan|den|nda|nde|nin|ya|ye|yi|yu|da|de|ta|te|a|e|i|u))?";
 const _monSuf = r"(?:'?(?:dan|den|tan|ten|nin|in|un|ta|te|da|de|ya|ye|a|e|i))?";
 const _ordSuf =
-    r"(?:st|nd|rd|th|'?(?:sinde|sunde|inde|unde|nde|si|su|i|u|inci|unci|nci|ncu))?";
+    r"(?:st|nd|rd|th|'?(?:sinde|sinda|sunde|sunda|inde|inda|unde|unda|nde|nda|"
+    r'si|su|i|u|inci|unci|nci|ncu))?';
 const _approx =
     r"(?:\s+(?:gibi|civari|civarinda|sularinda)(?![a-z]))?"
     r"(?:\s*o'?clock(?![a-z]))?";
 const _end = r"(?![a-z\d])";
+
+/// Ay günü sayısından sonra gelen ekler (katlanmış: ı→i, ü→u). İyelik
+/// (1i, 6sı, 10u), iyelik + hal (1inde, 6sında, 10una, 15ini, 1inden) ya da
+/// yalın hal (1de, 10da, 5te, 1ne). Kesme, nokta ya da tek boşluk olabilir:
+/// 15'ini, 1.inde, 27 sinde.
+const _domSuf =
+    r"(?:[.']?\s?(?:s?[iu](?:n(?:den|dan|de|da|e|a|i|u))?|"
+    r'n(?:de|da|e|a)|[dt][ae]))?';
+
+/// Yazıyla ay günü, iyelikli: biri, ikisi, on beşi, onbeşinde, yirmisi.
+const _domWord =
+    r'(?:(?:on|yirmi|otuz)\s?)?(?:biri|ikisi|ucu|dordu|besi|altisi|yedisi|'
+    r'sekizi|dokuzu)(?:n(?:den|dan|de|da|e|a|i|u))?|'
+    r'(?:onu|yirmisi|otuzu)(?:n(?:den|dan|de|da|e|a|i|u))?';
+
+/// Tek ay günü: rakam + ek ya da yazıyla.
+const _dom = r'(?:\d{1,2}' + _domSuf + '|' + _domWord + ')' + _end;
+
+/// Bir ya da birkaç ay günü: "1 ve 15inde", "1'i, 10'u ve 20'si".
+const _domList = _dom + r'(?:\s*(?:,|ve)\s*' + _dom + ')*';
+
+final RegExp _domScan = RegExp(r'\d{1,2}|' + _domWord);
+
+const _domUnits = {
+  'bir': 1, 'iki': 2, 'uc': 3, 'dord': 4, 'bes': 5,
+  'alti': 6, 'yedi': 7, 'sekiz': 8, 'dokuz': 9,
+};
+
+/// "onbesinde" → 15, "yirmisi" → 20, "12" → 12. Geçersizse null.
+int? _domValue(String raw) {
+  final n = int.tryParse(raw);
+  if (n != null) return n >= 1 && n <= 31 ? n : null;
+  var w = raw.replaceAll(' ', '');
+  var v = 0;
+  for (final (t, tv) in const [('otuz', 30), ('yirmi', 20), ('on', 10)]) {
+    if (w.startsWith(t)) {
+      v = tv;
+      w = w.substring(t.length);
+      break;
+    }
+  }
+  for (final e in _domUnits.entries) {
+    if (w.startsWith(e.key)) {
+      v += e.value;
+      break;
+    }
+  }
+  return v >= 1 && v <= 31 ? v : null;
+}
+
+/// Eşleşmedeki bütün ay günleri (sırayla, tekrarsız).
+List<int>? _domValues(String text) {
+  final out = <int>[];
+  for (final m in _domScan.allMatches(text)) {
+    final v = _domValue(m[0]!);
+    if (v == null) return null;
+    if (!out.contains(v)) out.add(v);
+  }
+  return out.isEmpty ? null : out;
+}
 
 String _t(String p) =>
     r'(?<' +
@@ -273,21 +334,40 @@ final List<Rule> rules = [
     r'\b(?:bi-?weekly|fortnightly|every\s+fortnight)(?![a-z])',
     (m, lang) => _recurTok(m, Recur('WEEKLY', interval: 2)),
   ),
-  // Tekrar: ayın belirli günü.
+  // Tekrar: ayın belirli günü (günleri): "her ayın 15inde", "her ay 10da",
+  // "her ayın birini", "her ayın 1 ve 15inde", "aylık 15inde".
+  Rule(r'\b(?:her\s+ay(?:in)?|aylik)\s+(?<days>' + _domList + ')', (m, lang) {
+    final days = _domValues(m.namedGroup('days')!);
+    if (days == null) return null;
+    return _recurTok(m, Recur('MONTHLY', byMonthDays: days));
+  }),
+  // Tekrar: ay başı / sonu / ortası: "her ayın başında", "her ay sonu",
+  // "her aybaşı", "her ayın ortası".
   Rule(
-    r"\bher\s+ay(?:in)?\s+(?<d>\d{1,2})'?"
-    r'(?:sinde|sunde|inde|unde|nde|sine|sune|ine|une|si|su|i|u)?(?![a-z\d])',
-    (m, lang) {
-      final d = int.parse(m.namedGroup('d')!);
-      if (d < 1 || d > 31) return null;
-      return _recurTok(m, Recur('MONTHLY', byMonthDay: d));
-    },
+    r'\bher\s+(?:ayin\s+|ay\s?)(?<k>basi|sonu|ortasi)(?:n(?:da|a))?'
+    r'(?![a-z])',
+    (m, lang) => _recurTok(
+      m,
+      Recur(
+        'MONTHLY',
+        byMonthDays: [
+          switch (m.namedGroup('k')) {
+            'basi' => 1,
+            'sonu' => -1,
+            _ => 15,
+          },
+        ],
+      ),
+    ),
   ),
   Rule(
     r'\bher\s+ayin\s+(?<fl>ilk|son)\s+gun(?:u|unde)?(?![a-z])',
     (m, lang) => _recurTok(
       m,
-      Recur('MONTHLY', byMonthDay: m.namedGroup('fl') == 'ilk' ? 1 : -1),
+      Recur(
+        'MONTHLY',
+        byMonthDays: [m.namedGroup('fl') == 'ilk' ? 1 : -1],
+      ),
     ),
   ),
   Rule(r'\b(?:(?:every|each)\s+month\s+on\s+the\s+|monthly\s+on\s+the\s+|'
@@ -299,7 +379,7 @@ final List<Rule> rules = [
     if (!m[0]!.contains('month') && !_ordinal.hasMatch(m[0]!)) {
       return null;
     }
-    return _recurTok(m, Recur('MONTHLY', byMonthDay: d));
+    return _recurTok(m, Recur('MONTHLY', byMonthDays: [d]));
   }),
   Rule(
     r'\b(?:on\s+)?the\s+(?<d>\d{1,2})(?:st|nd|rd|th)?\s+of\s+(?:every|each)\s+'
@@ -307,7 +387,7 @@ final List<Rule> rules = [
     (m, lang) {
       final d = int.parse(m.namedGroup('d')!);
       if (d < 1 || d > 31) return null;
-      return _recurTok(m, Recur('MONTHLY', byMonthDay: d));
+      return _recurTok(m, Recur('MONTHLY', byMonthDays: [d]));
     },
   ),
   // Tekrar: "her salı ve perşembe", "every tuesday and thursday".
@@ -380,6 +460,29 @@ final List<Rule> rules = [
             ? 'MONTHLY'
             : 'YEARLY',
       ),
+    ),
+  ),
+
+  // "ayın 15'i", "ayın 10da", "ayın 6sında", "ayın birinde". Saat
+  // kurallarından önce: "10da" burada gün.
+  Rule(r'\b(?:bu\s+)?ayin\s+(?<d>' + _dom + ')', (m, lang) {
+    final d = _domValue(_domScan.firstMatch(m.namedGroup('d')!)![0]!);
+    if (d == null) return null;
+    return _tok(m, SpanKind.date)..date = DayOfMonthDate(d);
+  }),
+  // "ocak 1de", "mart 15'inde" (ay adı önce).
+  Rule(
+    r'\b(?<mo>' +
+        trMonthAlt +
+        r")\s+(?<d>\d{1,2})(?![\d.:/]\d)" +
+        _domSuf +
+        r"(?:\s*,?\s*(?<y>\d{4}))?" +
+        _end,
+    (m, lang) => _dateTok(
+      m,
+      monthOf(m.namedGroup('mo')!),
+      int.parse(m.namedGroup('d')!),
+      _year(m.namedGroup('y')),
     ),
   ),
 
@@ -744,12 +847,7 @@ final List<Rule> rules = [
       return tok;
     },
   ),
-  // "ayın 15'i", "the 15th".
-  Rule(
-    r"\b(?:bu\s+)?ayin\s+(?<d>\d{1,2})'?"
-    r'(?:sinde|sunde|inde|unde|nde|sine|sune|ine|une|si|su|i|u)?(?![a-z\d])',
-    (m, lang) => _dayOfMonth(m),
-  ),
+  // "the 15th".
   Rule(
     r'\b(?:on\s+)?the\s+(?<d>\d{1,2})(?:st|nd|rd|th)(?![a-z])',
     (m, lang) => _dayOfMonth(m),

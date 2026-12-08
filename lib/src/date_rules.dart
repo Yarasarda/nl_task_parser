@@ -146,10 +146,11 @@ DateTime? resolveDate(DateSpec spec, DateTime now, int? minutes) {
 
 bool _matches(Recur r, DateTime d) {
   if (r.byDay.isNotEmpty && !r.byDay.contains(d.weekday)) return false;
-  final md = r.byMonthDay;
-  if (md != null) {
-    final want = md == -1 ? daysInMonth(d.year, d.month) : md;
-    if (d.day != want) return false;
+  if (r.byMonthDays.isNotEmpty) {
+    final len = daysInMonth(d.year, d.month);
+    if (!r.byMonthDays.any((md) => (md == -1 ? len : md) == d.day)) {
+      return false;
+    }
   }
   return true;
 }

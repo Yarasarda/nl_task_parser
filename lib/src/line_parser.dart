@@ -220,7 +220,8 @@ ExtractedTask? parseLine(String line, int base, DateTime now) {
     if (r == null) continue;
     if (recur == null) {
       recur = r;
-    } else if (recur.freq == r.freq && r.byMonthDay == recur.byMonthDay) {
+    } else if (recur.freq == r.freq &&
+        _sameDays(r.byMonthDays, recur.byMonthDays)) {
       recur.byDay.addAll(r.byDay);
       if (r.interval > recur.interval) recur.interval = r.interval;
     } else {
@@ -404,3 +405,6 @@ void _mark(Uint8List mask, int s, int e) {
     mask[i] = 1;
   }
 }
+
+bool _sameDays(List<int> a, List<int> b) =>
+    a.toSet().length == b.toSet().length && a.toSet().containsAll(b);

@@ -20,6 +20,7 @@ final String wdTrShortAlt =
     r'(?=\.?\s+\d)';
 final String monthAlt = alt([...trMonths.keys, ...enMonths.keys]);
 final String enMonthAlt = alt(enMonths.keys);
+final String trMonthAlt = alt(trMonths.keys);
 final String trNumAlt = alt(trNumbers.keys);
 final String enNumAlt = alt(enNumbers.keys);
 final String numWordAlt = alt([...trNumbers.keys, ...enNumbers.keys]);

@@ -588,4 +588,135 @@ void main() {
       );
     });
   });
+
+  group('TR ay günü yazımları (gündelik)', () {
+    runCases([
+      // "da/de/ta/te" gün eki, saat değil.
+      Case(
+        'her ayın 10da fatura',
+        title: 'fatura',
+        start: dt(2026, 11, 10),
+        allDay: true,
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=10',
+      ),
+      Case(
+        'her ayın 5de kira',
+        title: 'kira',
+        start: dt(2026, 11, 5),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=5',
+      ),
+      Case('ocak 1de bayram', title: 'bayram', start: dt(2027, 1, 1)),
+      Case('ayın 25te rapor', title: 'rapor', start: dt(2026, 10, 25)),
+      // Kalın ünlü ekleri.
+      Case(
+        'her ayın 6sında fatura',
+        title: 'fatura',
+        start: dt(2026, 11, 6),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=6',
+      ),
+      Case(
+        'her ayın 9unda su',
+        title: 'su',
+        start: dt(2026, 11, 9),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=9',
+      ),
+      Case("ayın 30'una rapor", title: 'rapor', start: dt(2026, 10, 30)),
+      Case(
+        "ayın 30'una kadar ödev",
+        title: 'ödev',
+        start: null,
+        deadline: dt(2026, 10, 30, 23, 59),
+      ),
+      // Belirtme eki.
+      Case(
+        'her ayın 15ini işaretle',
+        title: 'işaretle',
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=15',
+      ),
+      // Boşluklu / noktalı ek.
+      Case(
+        'her ayın 27 sinde fatura',
+        title: 'fatura',
+        start: dt(2026, 10, 27),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=27',
+      ),
+      Case(
+        'her ayın 20 si kira',
+        title: 'kira',
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=20',
+      ),
+      Case(
+        'her ayın 1.inde aidat',
+        title: 'aidat',
+        start: dt(2026, 11, 1),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1',
+      ),
+      // Yazıyla sayı.
+      Case(
+        'her ayın birini kira',
+        title: 'kira',
+        start: dt(2026, 11, 1),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1',
+      ),
+      Case(
+        'her ayın on beşinde maaş',
+        title: 'maaş',
+        start: dt(2026, 11, 15),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=15',
+      ),
+      Case(
+        'her ayın yirmi beşinde x',
+        title: 'x',
+        start: dt(2026, 10, 25),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=25',
+      ),
+      // Ay başı / sonu / ortası.
+      Case(
+        'her ay başı rapor',
+        title: 'rapor',
+        start: dt(2026, 11, 1),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1',
+      ),
+      Case(
+        'her aybaşı kira',
+        title: 'kira',
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1',
+      ),
+      Case(
+        'her ayın sonunda yedek al',
+        title: 'yedek al',
+        start: dt(2026, 10, 31),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=-1',
+      ),
+      Case(
+        'her ayın ortası toplantı',
+        title: 'toplantı',
+        start: dt(2026, 11, 15),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=15',
+      ),
+      // Birden çok gün.
+      Case(
+        'her ayın 1 ve 15inde maaş',
+        title: 'maaş',
+        start: dt(2026, 11, 1),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1,15',
+      ),
+      Case(
+        "her ayın 1'i ve 15'i x",
+        title: 'x',
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1,15',
+      ),
+      Case(
+        'aylık 15inde ödeme',
+        title: 'ödeme',
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=15',
+      ),
+      Case(
+        "her ayın 15'i saat 10da x",
+        title: 'x',
+        start: dt(2026, 11, 15, 10),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=15',
+      ),
+    ]);
+  });
 }

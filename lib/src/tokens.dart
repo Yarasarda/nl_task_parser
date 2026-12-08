@@ -99,13 +99,18 @@ final class DayOfMonthDate extends DateSpec {
 }
 
 class Recur {
-  Recur(this.freq, {this.interval = 1, List<int>? byDay, this.byMonthDay})
-    : byDay = byDay ?? <int>[];
+  Recur(
+    this.freq, {
+    this.interval = 1,
+    List<int>? byDay,
+    List<int>? byMonthDays,
+  }) : byDay = byDay ?? <int>[],
+       byMonthDays = byMonthDays ?? <int>[];
 
   final String freq; // DAILY | WEEKLY | MONTHLY | YEARLY
   int interval;
   final List<int> byDay; // DateTime.monday..sunday
-  final int? byMonthDay; // -1 = ayın son günü
+  final List<int> byMonthDays; // -1 = ayın son günü
 
   static const _codes = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
 
@@ -117,7 +122,11 @@ class Recur {
       b.write(';BYDAY=');
       b.write(days.map((d) => _codes[d - 1]).join(','));
     }
-    if (byMonthDay != null) b.write(';BYMONTHDAY=$byMonthDay');
+    if (byMonthDays.isNotEmpty) {
+      final days = byMonthDays.toSet().toList()..sort();
+      b.write(';BYMONTHDAY=');
+      b.write(days.join(','));
+    }
     return b.toString();
   }
 }
