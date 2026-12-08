@@ -126,6 +126,10 @@ DateTime? resolveDate(DateSpec spec, DateTime now, int? minutes) {
       return DateTime(today.year, today.month + 1, 0);
     case NextMonthDate():
       return DateTime(today.year, today.month + 1, 1);
+    case MonthStartDate(:final month):
+      if (today.month == month) return today;
+      final y = month > today.month ? today.year : today.year + 1;
+      return DateTime(y, month, 1);
     case DayOfMonthDate(:final day):
       for (var i = 0; i < 13; i++) {
         final y = today.year;

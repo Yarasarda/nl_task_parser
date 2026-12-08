@@ -719,4 +719,140 @@ void main() {
       ),
     ]);
   });
+
+  // now = Cuma 23 Ekim 2026.
+  group('TR tarih aralığı', () {
+    runCases([
+      // İş penceresi, saat yok: Görevler'e; son tarih aralığın sonu.
+      Case(
+        'ayın 1i ile 15i arasında fatura öde',
+        title: 'fatura öde',
+        start: null,
+        deadline: dt(2026, 11, 15, 23, 59),
+        notBefore: dt(2026, 11, 1),
+        rrule: null,
+      ),
+      Case(
+        'ayın 1-15 arası fatura',
+        title: 'fatura',
+        start: null,
+        deadline: dt(2026, 11, 15, 23, 59),
+      ),
+      Case(
+        "ayın 1'inden 15'ine kadar aidat",
+        title: 'aidat',
+        start: null,
+        notBefore: dt(2026, 11, 1),
+      ),
+      // Bugün aralığın içinde: bu ayın penceresi, bugünden.
+      Case(
+        'ayın 20-28 arası rapor',
+        title: 'rapor',
+        start: null,
+        deadline: dt(2026, 10, 28, 23, 59),
+        notBefore: null,
+      ),
+      // Pencere + saat: ilk gün o saatte, son tarih aralığın sonu.
+      Case(
+        'her ayın 1-15 arası 20:00 fatura',
+        title: 'fatura',
+        start: dt(2026, 11, 1, 20),
+        deadline: dt(2026, 11, 15, 23, 59),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1',
+      ),
+      // Tekrarlı pencere: her ayın 1'inde, son tarih 15'i.
+      Case(
+        'her ayın 1-15 arası fatura',
+        title: 'fatura',
+        start: dt(2026, 11, 1),
+        deadline: dt(2026, 11, 15, 23, 59),
+        notBefore: dt(2026, 11, 1),
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1',
+      ),
+      Case(
+        'pazartesiden cumaya kadar rapor',
+        title: 'rapor',
+        start: null,
+        deadline: dt(2026, 10, 30, 23, 59),
+        notBefore: dt(2026, 10, 26),
+      ),
+      Case(
+        'yarından salıya kadar sunum',
+        title: 'sunum',
+        start: null,
+        deadline: dt(2026, 10, 27, 23, 59),
+        notBefore: dt(2026, 10, 24),
+      ),
+      Case(
+        '15 kasımdan 20 kasıma kadar proje',
+        title: 'proje',
+        start: null,
+        deadline: dt(2026, 11, 20, 23, 59),
+        notBefore: dt(2026, 11, 15),
+      ),
+      // "hafta içinde" tekrar değil, bu haftanın sonu.
+      Case(
+        'bu hafta içinde rapor',
+        title: 'rapor',
+        start: null,
+        deadline: dt(2026, 10, 25, 23, 59),
+        rrule: null,
+      ),
+      Case(
+        'hafta içi spor',
+        title: 'spor',
+        rrule: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',
+      ),
+      Case(
+        'ocak boyunca spor',
+        title: 'spor',
+        start: null,
+        deadline: dt(2027, 1, 31, 23, 59),
+        notBefore: dt(2027, 1, 1),
+      ),
+      Case(
+        'ay boyunca kitap oku',
+        title: 'kitap oku',
+        start: null,
+        deadline: dt(2026, 10, 31, 23, 59),
+        notBefore: null,
+      ),
+      // Çok günlü etkinlik: tüm gün bandı.
+      Case(
+        '15-20 kasım tatil',
+        title: 'tatil',
+        start: dt(2026, 11, 15),
+        end: dt(2026, 11, 20),
+        allDay: true,
+        deadline: null,
+      ),
+      Case(
+        '15 kasım ile 20 kasım arasında tatil',
+        title: 'tatil',
+        start: dt(2026, 11, 15),
+        end: dt(2026, 11, 20),
+        allDay: true,
+      ),
+      Case(
+        '1 ocak - 10 ocak kamp',
+        title: 'kamp',
+        start: dt(2027, 1, 1),
+        end: dt(2027, 1, 10),
+        allDay: true,
+      ),
+      // Süren etkinlik kendi ilk gününde kalır.
+      Case(
+        '20-25 ekim staj',
+        title: 'staj',
+        start: dt(2026, 10, 20),
+        end: dt(2026, 10, 25),
+      ),
+      // "ve" yalnız "arasında" ile aralık; yoksa birden çok gün.
+      Case(
+        'her ayın 1 ve 15inde maaş',
+        title: 'maaş',
+        rrule: 'FREQ=MONTHLY;BYMONTHDAY=1,15',
+      ),
+    ]);
+  });
 }

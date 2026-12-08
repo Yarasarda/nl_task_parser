@@ -35,6 +35,7 @@ class Case {
     this.duration = _unset,
     this.estimate = _unset,
     this.deadline = _unset,
+    this.notBefore = _unset,
     this.rrule = _unset,
     this.priority = _unset,
     this.subtasks = _unset,
@@ -49,6 +50,7 @@ class Case {
   final Object? duration;
   final Object? estimate;
   final Object? deadline;
+  final Object? notBefore;
   final Object? rrule;
   final Object? priority;
   final Object? subtasks;
@@ -68,6 +70,7 @@ class Case {
     field('duration', duration, t.duration);
     field('estimate', estimate, t.estimate);
     field('deadline', deadline, t.deadline);
+    field('notBefore', notBefore, t.notBefore);
     field('recurrence', rrule, t.recurrence);
     field('priority', priority, t.priority);
     field('subtasks', subtasks, t.subtasks);

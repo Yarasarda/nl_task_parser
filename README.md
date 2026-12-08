@@ -12,6 +12,8 @@ Type a plan the way you would say it, get a structured task back:
 "tomorrow 3pm call with Ali"    →  call with Ali · Sat 24 Oct 15:00
 "every friday 7pm gym"          →  gym · FREQ=WEEKLY;BYDAY=FR · 19:00
 "finish thesis by monday"       →  finish thesis · deadline Mon 23:59
+"ayın 1i ile 15i arasında fatura öde"  →  fatura öde · not before the 1st · deadline the 15th 23:59
+"15-20 aralık tatil"                   →  tatil · all day 15–20 Dec
 ```
 
 No network, no model, no dependencies. It is fast enough to run on every keystroke, and it tells you
@@ -23,8 +25,13 @@ No network, no model, no dependencies. It is fast enough to run on every keystro
   absolute (`15 ekim`, `15.10`, `Oct 15`).
 - **Times and ranges:** `15'te`, `saat 9`, `19:00`, `3pm`, `14-16`.
 - **Durations and estimates:** `45 dk`, `2 saat`, `1.5h`. Without a fixed time, a duration becomes an estimate.
-- **Deadlines:** `cumaya kadar`, `by monday`.
-- **Recurrence** as an RRULE string: `her salı` → `FREQ=WEEKLY;BYDAY=TU`.
+- **Deadlines:** `cumaya kadar`, `by monday`, `bu hafta içinde`.
+- **Date ranges:** `ayın 1-15 arası`, `pazartesiden cumaya kadar`, `15-20 aralık`, `between nov 15 and nov 20`.
+  A work window gives a deadline plus `notBefore`; a bare range or an event word (`tatil`, `trip`) gives an
+  all-day band.
+- **Recurrence** as an RRULE string: `her salı` → `FREQ=WEEKLY;BYDAY=TU`, `her ayın 1 ve 15inde` →
+  `FREQ=MONTHLY;BYMONTHDAY=1,15`. Everyday Turkish spellings of month days work: `10da`, `6sında`,
+  `15ini`, `27 sinde`, `birini`, `on beşinde`, `her ay sonu`.
 - **Priority** (`!`, `!!`, `acil`, `urgent`) and **subtasks** (`toplantı: sunum, bütçe`).
 - **Typo tolerance:** `yrın`, `perşmbe`, `tomorow`, `fridy` are corrected, and the span is marked `corrected`.
 - **Spans + confidence:** every recognised piece comes with its `[start, end)` range in the original input.
@@ -74,6 +81,7 @@ More inputs and their output: [`example/example.dart`](example/example.dart).
 | `duration` | Only when there is a fixed start time |
 | `estimate` | Workload without a fixed time (`3 saat cumaya kadar`) |
 | `deadline` | `cumaya kadar` / `by friday`; 23:59 if no time is given |
+| `notBefore` | First day of a work window (`ayın 1-15 arası` → the 1st); null when it is today or earlier |
 | `recurrence` | RRULE-like string, e.g. `FREQ=WEEKLY;BYDAY=TU` |
 | `priority` | 0 none, 1 low, 2 important, 3 urgent |
 | `subtasks` | Items after a colon |

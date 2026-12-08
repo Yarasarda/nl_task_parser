@@ -54,8 +54,15 @@ const _domList = _dom + r'(?:\s*(?:,|ve)\s*' + _dom + ')*';
 final RegExp _domScan = RegExp(r'\d{1,2}|' + _domWord);
 
 const _domUnits = {
-  'bir': 1, 'iki': 2, 'uc': 3, 'dord': 4, 'bes': 5,
-  'alti': 6, 'yedi': 7, 'sekiz': 8, 'dokuz': 9,
+  'bir': 1,
+  'iki': 2,
+  'uc': 3,
+  'dord': 4,
+  'bes': 5,
+  'alti': 6,
+  'yedi': 7,
+  'sekiz': 8,
+  'dokuz': 9,
 };
 
 /// "onbesinde" → 15, "yirmisi" → 20, "12" → 12. Geçersizse null.
@@ -276,16 +283,96 @@ Tok? _dayPartTime(RegExpMatch m, Lang lang) {
 // --- Kural tablosu --------------------------------------------------------
 
 final List<Rule> rules = [
+  // Pencere: "bu hafta içinde", "bu ay içinde", "ay boyunca", "ocak boyunca".
+  Rule(
+    r'\b(?:(?<w>(?:bu\s+)?hafta\s?icinde|bu\s+hafta\s+boyunca)|'
+            r'(?<m>(?:bu\s+)?ay\s+icinde|(?:bu\s+)?ay\s+boyunca)|'
+            r'(?<mo>' +
+        trMonthAlt +
+        r')(?:\s+ayi)?\s+(?:boyunca|icinde))(?![a-z])',
+    (m, lang) {
+      final tok = _tok(m, SpanKind.date)..rangeEvent = false;
+      final mo = m.namedGroup('mo');
+      if (m.namedGroup('w') != null) {
+        tok
+          ..date = const RelativeDays(0)
+          ..rangeEnd = const WeekdayDate(7, WeekdayMode.thisWeek);
+      } else if (mo != null) {
+        final month = monthOf(mo);
+        if (month == null) return null;
+        tok
+          ..date = MonthStartDate(month)
+          ..rangeEnd = const MonthEndDate();
+      } else {
+        tok
+          ..date = const RelativeDays(0)
+          ..rangeEnd = const MonthEndDate();
+      }
+      return tok;
+    },
+  ),
+  // Ay içi aralık: "ayın 1i ile 15i arasında", "her ayın 1-15 arası",
+  // "ayın 1'inden 15'ine kadar". "her" varsa aylık tekrar.
+  Rule(
+    r'\b(?<her>her\s+)?ayin\s+(?<a>' +
+        _dom +
+        r')\s*(?<c>[-–]|ile|ve(?=\s*\S+\s+arasi))?\s*(?<b>' +
+        _dom +
+        ')',
+    (m, lang) {
+      final a = m.namedGroup('a')!;
+      if (m.namedGroup('c') == null &&
+          !RegExp(r'(?:den|dan|ten|tan)$').hasMatch(a)) {
+        return null;
+      }
+      final d1 = _domValue(_domScan.firstMatch(a)![0]!);
+      final d2 = _domValue(_domScan.firstMatch(m.namedGroup('b')!)![0]!);
+      if (d1 == null || d2 == null || d2 <= d1) return null;
+      // Ay içi gün aralığı bir iş penceresidir (fatura, aidat); etkinlik
+      // sözcüğü varsa birleştirici yine bant yapar.
+      final tok =
+          _tok(m, SpanKind.date)
+            ..date = DayOfMonthDate(d1)
+            ..rangeEnd = DayOfMonthDate(d2)
+            ..rangeEvent = false;
+      if (m.namedGroup('her') != null) {
+        tok
+          ..kind = SpanKind.recurrence
+          ..recur = Recur('MONTHLY', byMonthDays: [d1]);
+      }
+      return tok;
+    },
+  ),
+  // Kompakt gün aralığı: "15-20 aralık", "15–20 aralık'ta", "dec 15-20".
+  Rule(
+    r'(?<![\d.:/])(?<d1>\d{1,2})' +
+        _ordSuf +
+        r'\s*[-–]\s*(?<d2>\d{1,2})' +
+        _ordSuf +
+        r'\s*(?:of\s+)?(?<mo>' +
+        monthAlt +
+        r')\.?' +
+        _monSuf +
+        _end,
+    (m, lang) => _compactRange(m),
+  ),
+  Rule(
+    r'\b(?<mo>' +
+        enMonthAlt +
+        r')\.?\s+(?<d1>\d{1,2})(?:st|nd|rd|th)?\s*[-–]\s*(?<d2>\d{1,2})'
+            r'(?:st|nd|rd|th)?' +
+        _end,
+    (m, lang) => _compactRange(m),
+  ),
   // Tekrar: hafta içi.
   Rule(r'\b(?:her\s+hafta\s?ici(?:\s+(?:her\s+)?gun(?:u|ler)?)?|'
-      r'hafta\s?ici\s+her\s+gun|hafta\s?icleri|hafta\s?ici(?:nde)?|'
+      r'hafta\s?ici\s+her\s+gun|hafta\s?icleri|hafta\s?ici(?!nde)|'
       r'(?:every|each)\s+weekday|(?:on\s+)?weekdays|'
       r'monday\s+(?:to|through|thru|-)\s+friday|mon\s*-\s*fri|'
       r'pazartesi(?:den)?\s*(?:-|ile)\s*cuma(?:ya)?(?:\s+arasi)?'
       r'(?:\s+her\s+gun)?)(?![a-z])', (m, lang) {
     final text = m[0]!.replaceAll(_spaces, ' ');
-    final alone =
-        text == 'hafta ici' || text == 'haftaici' || text == 'hafta icinde';
+    final alone = text == 'hafta ici' || text == 'haftaici';
     return _recurTok(
       m,
       Recur('WEEKLY', byDay: [1, 2, 3, 4, 5]),
@@ -364,10 +451,7 @@ final List<Rule> rules = [
     r'\bher\s+ayin\s+(?<fl>ilk|son)\s+gun(?:u|unde)?(?![a-z])',
     (m, lang) => _recurTok(
       m,
-      Recur(
-        'MONTHLY',
-        byMonthDays: [m.namedGroup('fl') == 'ilk' ? 1 : -1],
-      ),
+      Recur('MONTHLY', byMonthDays: [m.namedGroup('fl') == 'ilk' ? 1 : -1]),
     ),
   ),
   Rule(r'\b(?:(?:every|each)\s+month\s+on\s+the\s+|monthly\s+on\s+the\s+|'
@@ -889,6 +973,17 @@ Tok? _relativeTok(RegExpMatch m) {
     spec = RelativeMonths(12 * n);
   }
   return _tok(m, SpanKind.date)..date = spec;
+}
+
+Tok? _compactRange(RegExpMatch m) {
+  final month = monthOf(m.namedGroup('mo')!);
+  final d1 = int.parse(m.namedGroup('d1')!);
+  final d2 = int.parse(m.namedGroup('d2')!);
+  if (month == null || d1 < 1 || d2 > 31 || d2 <= d1) return null;
+  if (d2 > DateTime(2028, month + 1, 0).day) return null;
+  return _tok(m, SpanKind.date)
+    ..date = AbsoluteDate(month, d1)
+    ..rangeEnd = AbsoluteDate(month, d2);
 }
 
 Tok? _dayOfMonth(RegExpMatch m) {

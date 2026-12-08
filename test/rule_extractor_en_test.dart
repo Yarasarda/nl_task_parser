@@ -456,4 +456,30 @@ void main() {
       expect(one('tomorrow 3pm').confidence, lessThanOrEqualTo(0.4));
     });
   });
+
+  group('EN date ranges', () {
+    runCases([
+      Case(
+        'nov 15-20 trip',
+        title: 'trip',
+        start: dt(2026, 11, 15),
+        end: dt(2026, 11, 20),
+        allDay: true,
+      ),
+      Case(
+        'between nov 15 and nov 20 report',
+        title: 'report',
+        start: null,
+        deadline: dt(2026, 11, 20, 23, 59),
+        notBefore: dt(2026, 11, 15),
+      ),
+      Case(
+        'from nov 2 to nov 6 vacation',
+        title: 'vacation',
+        start: dt(2026, 11, 2),
+        end: dt(2026, 11, 6),
+        allDay: true,
+      ),
+    ]);
+  });
 }

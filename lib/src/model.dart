@@ -45,6 +45,7 @@ class ExtractedTask {
     this.allDay = false,
     this.deadline,
     this.estimate,
+    this.notBefore,
     this.spans = const [],
     this.confidence = 1.0,
   });
@@ -72,6 +73,11 @@ class ExtractedTask {
   /// Sabit saati olmayan iş yükü ("3 saat cumaya kadar").
   final Duration? estimate;
 
+  /// İş penceresinin ilk günü: "ayın 1'i ile 15'i arasında fatura öde" →
+  /// 1'i (son tarih 15'i). Bu günden önce yapılmaz; bugün ya da geçmişse
+  /// null.
+  final DateTime? notBefore;
+
   /// Tanınan parçalar; özgün girdinin tamamına göre karakter konumları.
   final List<ParsedSpan> spans;
 
@@ -93,6 +99,7 @@ class ExtractedTask {
     allDay: allDay,
     deadline: deadline,
     estimate: estimate,
+    notBefore: notBefore,
     spans: spans ?? this.spans,
     confidence: confidence ?? this.confidence,
   );
@@ -101,7 +108,8 @@ class ExtractedTask {
   String toString() =>
       'ExtractedTask(title: "$title", start: $start, '
       'end: $end, allDay: $allDay, duration: $duration, '
-      'estimate: $estimate, deadline: $deadline, recurrence: $recurrence, '
+      'estimate: $estimate, deadline: $deadline, notBefore: $notBefore, '
+      'recurrence: $recurrence, '
       'priority: $priority, subtasks: $subtasks, spans: $spans, '
       'confidence: ${confidence.toStringAsFixed(2)})';
 }

@@ -21,6 +21,24 @@ final RegExp _deadlineBefore = RegExp(
 );
 final RegExp _kadar = RegExp(r'\s*kadar(?![a-z])');
 
+/// Aralık kapanışı: "arasında", "arası", "kadar" (pencere).
+final RegExp _rangeCloser = RegExp(
+  r'\s*(?:arasinda(?:ki)?|arasi|kadar)(?![a-z])',
+);
+final RegExp _rangeJoin = RegExp(
+  r'^\s*(?:[-–]|ile|ve|and|to|until|till|through|thru)\s*$',
+);
+final RegExp _rangeOpener = RegExp(r'(?<![a-z])(?:between|from)\s*$');
+final RegExp _ablative = RegExp(r"(?:'?(?:n?dan|n?den|tan|ten))$");
+
+/// Çok günlü etkinlik sözcükleri: aralık bunlarla gelirse takvimde bant.
+final RegExp _eventWord = RegExp(
+  r'(?<![a-z])(?:tatil\w*|izin\w*|staj\w*|kamp\w*|seyahat\w*|gezi\w*|'
+  r'yolculu\w*|fuar\w*|festival\w*|konferans\w*|kongre\w*|kurs\w*|'
+  r'vacation|holiday|trip|travel\w*|camp|internship|conference|leave|'
+  r'festival|retreat)(?![a-z])',
+);
+
 class _Deadline {
   _Deadline(this.toks, this.start, this.end, this.before);
   final List<Tok> toks;
@@ -95,6 +113,11 @@ ExtractedTask? parseLine(String line, int base, DateTime now) {
       hasDate = true;
     }
   }
+
+  // 3b) Tarih aralığı: iki tarih parçası tek aralık olur. "A ile B
+  // arasında", "A'dan B'ye kadar", "between A and B", "from A to B",
+  // "A - B". Kompakt aralık parçaları ("15-20 aralık") kapanışı alır.
+  _mergeRanges(toks, folded, mask);
 
   // 4) Son tarih grupları: "cumaya kadar", "by friday 5pm".
   final deadlines = <_Deadline>[];
@@ -197,6 +220,12 @@ ExtractedTask? parseLine(String line, int base, DateTime now) {
       break;
     }
   }
+  for (final t in dateToks) {
+    if (t.rangeEnd != null) {
+      dateTok = t;
+      break;
+    }
+  }
   dateTok ??= dateToks.isEmpty ? null : dateToks.first;
   DateTime? day;
   if (dateTok != null) {
@@ -284,6 +313,50 @@ ExtractedTask? parseLine(String line, int base, DateTime now) {
   if (deadlines.length > 1) conflicts += deadlines.length - 1;
   if (deadlines.isNotEmpty) deadline = _resolveDeadline(deadlines.first, now);
 
+  // Başlık (aralık türü için gerekir; aşağıda alt görevlere bölünür).
+  final remainder = joinRemainder(line, folded, mask, lang);
+
+  // Tarih aralığı: etkinlik → tüm gün bandı; pencere → son tarih + en
+  // erken başlangıç.
+  DateTime? notBefore;
+  final range = dateTok?.rangeEnd;
+  if (range != null && day != null) {
+    final event =
+        _eventWord.hasMatch(foldForMatch(remainder)) ||
+        (dateTok!.rangeEvent ?? true);
+    // Bugün aralığın içindeyse aralık bu ay / bu yıl: pencere bugünden,
+    // etkinlik kendi ilk gününden başlar. Tekrarda DTSTART kuralın günü.
+    if (recur == null) {
+      final open = _openRange(dateTok!.date!, range, now);
+      if (open != null) day = event ? open : dateOnly(now);
+    }
+    final first = day;
+    final last = resolveDate(range, first, null);
+    if (last == null || last.isBefore(first)) {
+      conflicts++;
+    } else {
+      if (deadline != null) conflicts++;
+      if (event) {
+        start = minutes == null ? first : at(first, minutes);
+        allDay = minutes == null;
+        end = minutes == null ? last : at(last, 23 * 60 + 59);
+        duration = null;
+      } else {
+        deadline = at(last, 23 * 60 + 59);
+        if (minutes != null || recur != null) {
+          // Tekrar DTSTART ister; saat varsa ilk gün o saatte.
+          start = minutes == null ? first : at(first, minutes);
+          allDay = minutes == null;
+        } else {
+          start = null;
+          allDay = false;
+        }
+        if (first.isAfter(dateOnly(now))) notBefore = first;
+        if (start != null && recur == null) notBefore = null;
+      }
+    }
+  }
+
   // Öncelik.
   var priority = 0;
   for (final t in normal) {
@@ -292,7 +365,6 @@ ExtractedTask? parseLine(String line, int base, DateTime now) {
   }
 
   // Başlık ve alt görevler.
-  final remainder = joinRemainder(line, folded, mask, lang);
   var title = tidy(remainder);
   var subtasks = const <String>[];
   final split = splitSubtasks(remainder);
@@ -326,6 +398,7 @@ ExtractedTask? parseLine(String line, int base, DateTime now) {
     duration: duration,
     estimate: estimate,
     deadline: deadline,
+    notBefore: notBefore,
     recurrence: recur?.toRRule(),
     priority: priority,
     subtasks: subtasks,
@@ -408,3 +481,89 @@ void _mark(Uint8List mask, int s, int e) {
 
 bool _sameDays(List<int> a, List<int> b) =>
     a.toSet().length == b.toSet().length && a.toSet().containsAll(b);
+
+/// Tarih parçalarını aralığa birleştirir ([toks] yerinde değişir) ve
+/// kapanış / açılış sözcüklerini ("arasında", "kadar", "between") maskeler.
+void _mergeRanges(List<Tok> toks, String folded, Uint8List mask) {
+  bool plainDate(Tok t) =>
+      t.date != null &&
+      t.rangeEnd == null &&
+      t.time == null &&
+      t.endTime == null &&
+      t.recur == null &&
+      !t.selfDeadline;
+
+  for (var i = 0; i + 1 < toks.length; i++) {
+    final a = toks[i], b = toks[i + 1];
+    if (!plainDate(a) || !plainDate(b)) continue;
+    final between = folded.substring(a.end, b.start);
+    final opener = _rangeOpener.firstMatch(folded.substring(0, a.start));
+    final closer = _rangeCloser.matchAsPrefix(folded, b.end);
+    final join = _rangeJoin.firstMatch(between);
+    final aText = folded.substring(a.start, a.end);
+    final bool window;
+    if (join != null) {
+      final w = between.trim();
+      final dash = w == '-' || w == '–';
+      final soft = w == 'ile' || w == 've' || w == 'and';
+      // "ile/ve" yalnız "arasında" ya da "between" ile aralık.
+      if (soft && closer == null && opener == null) continue;
+      // "to/until" yalnız "from" ile ya da kapanışla.
+      if (!dash && !soft && opener == null && closer == null) continue;
+      window = closer != null || (!dash && opener != null);
+    } else if (between.trim().isEmpty && _ablative.hasMatch(aText)) {
+      // "pazartesiden cumaya kadar", "15 aralıktan 20 aralığa kadar".
+      if (closer == null) continue;
+      window = true;
+    } else {
+      continue;
+    }
+    final start = opener?.start ?? a.start;
+    final end = closer?.end ?? b.end;
+    _mark(mask, start, end);
+    final merged =
+        Tok(start, end, SpanKind.date)
+          ..date = a.date
+          ..rangeEnd = b.date
+          ..rangeEvent = !window
+          ..penalty = a.penalty + b.penalty;
+    toks
+      ..removeAt(i + 1)
+      ..[i] = merged;
+  }
+
+  // Kompakt aralık parçaları: kapanış varsa pencere, yoksa etkinlik.
+  for (final t in toks) {
+    if (t.rangeEnd == null) continue;
+    final closer = _rangeCloser.matchAsPrefix(folded, t.end);
+    if (closer != null && !_taken(mask, t.end, closer.end)) {
+      _mark(mask, t.end, closer.end);
+      t.end = closer.end;
+      t.rangeEvent = false;
+    } else if (t.recur != null && t.rangeEvent == null) {
+      t.rangeEvent = false; // "her ayın 1-15" iş penceresidir
+    }
+  }
+}
+
+/// [now] günü, başlangıcı geçmiş ama sonu gelmemiş bir aralığın içindeyse
+/// o aralığın ilk günü; değilse null.
+DateTime? _openRange(DateSpec from, DateSpec to, DateTime now) {
+  final today = dateOnly(now);
+  switch ((from, to)) {
+    case (DayOfMonthDate(day: final a), DayOfMonthDate(day: final b)):
+      return a <= today.day && today.day <= b
+          ? DateTime(today.year, today.month, a)
+          : null;
+    case (
+      AbsoluteDate(month: final m1, day: final d1, year: null),
+      AbsoluteDate(month: final m2, day: final d2, year: null),
+    ):
+      final s = validDate(today.year, m1, d1);
+      final e = validDate(today.year, m2, d2);
+      if (s == null || e == null) return null;
+      return !today.isBefore(s) && !today.isAfter(e) ? s : null;
+    default:
+      return null;
+  }
+}

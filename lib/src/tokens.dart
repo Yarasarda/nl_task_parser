@@ -93,6 +93,12 @@ final class NextMonthDate extends DateSpec {
   const NextMonthDate();
 }
 
+/// "ocak boyunca": ayın ilk günü; o aydaysak bugün.
+final class MonthStartDate extends DateSpec {
+  const MonthStartDate(this.month);
+  final int month;
+}
+
 final class DayOfMonthDate extends DateSpec {
   const DayOfMonthDate(this.day);
   final int day;
@@ -160,6 +166,14 @@ class Tok {
 
   /// "within 3 days": kendisi son tarih.
   bool selfDeadline = false;
+
+  /// Tarih aralığının son günü: "1'i ile 15'i arasında", "15-20 aralık".
+  /// Başlangıç [date]; son gün başlangıca göre çözülür.
+  DateSpec? rangeEnd;
+
+  /// Aralığın türü: `true` çok günlü etkinlik, `false` iş penceresi
+  /// ("arasında", "kadar"), `null` henüz belli değil.
+  bool? rangeEvent;
 
   bool get isTemporal =>
       date != null || time != null || dayPart != null || fromNow != null;
