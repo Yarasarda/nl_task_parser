@@ -9,6 +9,9 @@ The package's own tests read these files (`test/dataset_test.dart`), so every li
 current version. The format is plain JSON Lines, so you can use it from any language: to test another
 date or task parser, to compare against an LLM, or as a starting point for your own Turkish cases.
 
+Also on Hugging Face as [`yarasa/nl-task-sentences`](https://huggingface.co/datasets/yarasa/nl-task-sentences)
+(same rows, plus a `checked_fields` column because the viewer needs the same columns on every row).
+
 ## Format
 
 One JSON object per line:

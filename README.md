@@ -104,7 +104,8 @@ expected. A failing line from these lists is the fastest way to a fix.
 The 382 table cases the tests use are plain JSON Lines in [`data/`](data/): 264 Turkish and 118
 English sentences, each with a reference time and the expected title, dates, duration, recurrence and
 so on. Use them from any language to test another parser or an LLM. Format and contribution notes:
-[`data/README.md`](data/README.md).
+[`data/README.md`](data/README.md). Also on Hugging Face:
+[`yarasa/nl-task-sentences`](https://huggingface.co/datasets/yarasa/nl-task-sentences).
 
 ## Output model
 
