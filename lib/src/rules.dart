@@ -205,6 +205,92 @@ Recur? _intervalRecur(String? n, String unit) {
   return Recur(u, interval: count);
 }
 
+/// "N birimde M kez" oranını tekrara çevirir: 2 günde 1 → 2 günde bir,
+/// 6 günde 2 → 3 günde bir, haftada 3 → Pzt/Çar/Cum, ayda 2 → 1'i ve 15'i,
+/// yılda 4 → 3 ayda bir. Tam bölünmeyen oran ("5 günde 2") en yakın gün
+/// aralığına yuvarlanır; [Tok.penalty] ile güven düşer.
+({Recur recur, double penalty})? _rateRecur(int n, String unit, int m) {
+  if (n < 1 || m < 1 || n > 99 || m > 31) return null;
+  final u =
+      unit.startsWith('gun') || unit.startsWith('day')
+          ? 'gun'
+          : unit.startsWith('hafta') || unit.startsWith('week')
+          ? 'hafta'
+          : unit.startsWith('ay') || unit.startsWith('month')
+          ? 'ay'
+          : 'yil';
+  ({Recur recur, double penalty}) days(int total) {
+    if (total % m == 0) {
+      final d = total ~/ m;
+      if (d % 7 == 0 && u != 'gun') {
+        return (recur: Recur('WEEKLY', interval: d ~/ 7), penalty: 0);
+      }
+      return (recur: Recur('DAILY', interval: d), penalty: 0);
+    }
+    final d = (total / m).round().clamp(1, 366);
+    return (recur: Recur('DAILY', interval: d), penalty: 0.15);
+  }
+
+  switch (u) {
+    case 'gun':
+      // "günde 2 kez": gün içi sıklık RRULE'da yok; her gün, düşük güven.
+      if (m > n) return (recur: Recur('DAILY'), penalty: 0.15);
+      return days(n);
+    case 'hafta':
+      if (m == 1) return (recur: Recur('WEEKLY', interval: n), penalty: 0);
+      if (n == 1 && m >= 7) return (recur: Recur('DAILY'), penalty: 0);
+      if (n == 1) {
+        const spread = {
+          2: [1, 4],
+          3: [1, 3, 5],
+          4: [1, 2, 4, 5],
+          5: [1, 2, 3, 4, 5],
+          6: [1, 2, 3, 4, 5, 6],
+        };
+        return (recur: Recur('WEEKLY', byDay: spread[m]!), penalty: 0.05);
+      }
+      return days(7 * n);
+    case 'ay':
+      if (m == 1) return (recur: Recur('MONTHLY', interval: n), penalty: 0);
+      if (n == 1 && m <= 4) {
+        const spread = {
+          2: [1, 15],
+          3: [1, 11, 21],
+          4: [1, 8, 15, 22],
+        };
+        return (
+          recur: Recur('MONTHLY', byMonthDays: spread[m]!),
+          penalty: 0.05,
+        );
+      }
+      if (n % m == 0) {
+        return (recur: Recur('MONTHLY', interval: n ~/ m), penalty: 0);
+      }
+      return days(30 * n);
+    default:
+      if (m == 1) return (recur: Recur('YEARLY', interval: n), penalty: 0);
+      if ((12 * n) % m == 0) {
+        return (recur: Recur('MONTHLY', interval: 12 * n ~/ m), penalty: 0);
+      }
+      return days(365 * n);
+  }
+}
+
+int? _countOf(String? s) {
+  if (s == null) return 1;
+  final t = s.replaceAll(RegExp(r'\s*(?:x|times)$'), '').trim();
+  return switch (t) {
+    'bi' || 'once' => 1,
+    'twice' => 2,
+    'thrice' => 3,
+    'other' || 'second' || '2nd' => 2,
+    'third' || '3rd' => 3,
+    'fourth' || '4th' => 4,
+    'fifth' || '5th' => 5,
+    _ => numberOf(t),
+  };
+}
+
 // --- Kurucular ------------------------------------------------------------
 
 Tok? _range(RegExpMatch m, Lang lang, {bool strong = false}) {
@@ -385,6 +471,82 @@ final List<Rule> rules = [
     r'(?:on\s+)?weekends)(?![a-z])',
     (m, lang) => _recurTok(m, Recur('WEEKLY', byDay: [6, 7])),
   ),
+  // Tekrar: oran. "2 günde 1", "6 günde 2 kez", "haftada 3 gün", "ayda 2",
+  // "2 güne bir", "her 3 haftada 1 defa", "yılda 4 kere". Ardından süre birimi
+  // gelirse ("2 günde 1 saat ders") sayı süreye kalır, yalnız aralık alınır;
+  // ölçü birimi gelirse ("3 ayda 2 kilo ver") tekrar sayılmaz.
+  Rule(
+    r'\b(?:her\s+)?(?:(?<n>\d{1,2}|' +
+        trNumAlt +
+        r')\s*)?(?<u>gun|hafta|ay|yil|sene)(?:\s?(?:da|de|ta|te)|(?<=gun)e)'
+            r'\s*(?<m>\d{1,2}|' +
+        trNumAlt +
+        r'|bi)(?:\s*(?:kez|kere|defa|sefer|gun|gunu))?'
+            r"(?![a-z\d'’:.,])"
+            r'(?!\s*(?:saat(?!\s*\d{1,2}[:.]\d)|sa|dk|dakika|dak|bucuk|kilo|kg|km|gr|gram|litre|'
+            r'lt|metre|tl|lira|dolar|euro|bin|milyon|yuzde|kat)(?![a-z]))',
+    (m, lang) {
+      final n = m.namedGroup('n') == null ? 1 : numberOf(m.namedGroup('n')!);
+      final c = _countOf(m.namedGroup('m'));
+      if (n == null || c == null) return null;
+      final r = _rateRecur(n, m.namedGroup('u')!, c);
+      return r == null ? null : _recurTok(m, r.recur, penalty: r.penalty);
+    },
+  ),
+  // "2 gün arayla", "iki günlük aralarla", "3 hafta arayla".
+  Rule(
+    r'\b(?<n>\d{1,2}|' +
+        trNumAlt +
+        r')\s*(?<u>gun|hafta|ay|yil)(?:luk|l[iu]k)?\s+ara(?:yla|larla|la)'
+            r'(?![a-z])',
+    (m, lang) {
+      final r = _intervalRecur(m.namedGroup('n'), m.namedGroup('u')!);
+      return r == null ? null : _recurTok(m, r);
+    },
+  ),
+  // "2 günde 1 saat ders": aralık burada, "1 saat" süre kuralına kalır.
+  Rule(
+    r'\b(?:her\s+)?(?:(?<n>\d{1,2}|' +
+        trNumAlt +
+        r')\s*)?(?<u>gun|hafta|ay|yil|sene)(?:\s?(?:da|de|ta|te)|(?<=gun)e)'
+            r'(?=\s*(?:1|bir|bi)\s+(?:saat(?!\s*\d{1,2}[:.]\d)|sa|dk|dakika|dak)(?![a-z]))',
+    (m, lang) {
+      final n = m.namedGroup('n') == null ? 1 : numberOf(m.namedGroup('n')!);
+      if (n == null) return null;
+      final r = _rateRecur(n, m.namedGroup('u')!, 1);
+      return r == null ? null : _recurTok(m, r.recur, penalty: r.penalty);
+    },
+  ),
+  // İngilizce oran: "twice a week", "3 times every 2 weeks", "3x a week",
+  // "once every 2 days", "every second day", "every 3rd week".
+  Rule(
+    r'\b(?<m>once|twice|thrice|\d{1,2}\s*(?:x|times)|(?:' +
+        enNumAlt +
+        r')\s+times)\s+(?:a|per|every|each|in)\s+(?:(?<n>\d{1,2}|other|' +
+        enNumAlt +
+        r')\s+)?(?<u>days?|weeks?|months?|years?)(?![a-z])',
+    (m, lang) {
+      final nRaw = m.namedGroup('n');
+      final n =
+          nRaw == null
+              ? 1
+              : nRaw == 'other'
+              ? 2
+              : numberOf(nRaw);
+      final c = _countOf(m.namedGroup('m')!.replaceAll(RegExp(r'\s+'), ' '));
+      if (n == null || c == null) return null;
+      final r = _rateRecur(n, m.namedGroup('u')!, c);
+      return r == null ? null : _recurTok(m, r.recur, penalty: r.penalty);
+    },
+  ),
+  Rule(r'\b(?:every|each)\s+(?<k>second|third|fourth|fifth|2nd|3rd|4th|5th)\s+'
+      r'(?<u>day|week|month|year)(?![a-z])', (m, lang) {
+    final r = _intervalRecur(
+      '${_countOf(m.namedGroup('k'))}',
+      m.namedGroup('u')!,
+    );
+    return r == null ? null : _recurTok(m, r);
+  }),
   // Tekrar: "iki haftada bir", "3 günde bir", "her iki haftada bir".
   Rule(
     r'\b(?:her\s+)?(?<n>\d{1,2}|' +

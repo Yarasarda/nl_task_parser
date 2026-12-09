@@ -1,3 +1,16 @@
+## 0.3.0
+
+- **Rates.** `2 günde 1`, `6 günde 2` (every 3 days), `5 günde 2` (rounded to every 3 days, lower
+  confidence), `haftada 3` / `haftada 3 gün` (Mon/Wed/Fri), `ayda 2` (1st and 15th), `yılda 4`
+  (every 3 months), `günde 1`, `her 3 haftada 1 defa`, with `kez/kere/defa/sefer`, colloquial `bi`,
+  dative `2 güne 1`, joined or split spellings (`2günde1`, `2 gün de 1`) and `2 gün arayla`.
+  English: `twice a week`, `3 times a week`, `3x a week`, `2 times every 6 days`,
+  `every second day`, `every 3rd week`.
+- A following duration stays a duration (`2 günde 1 saat ders` = every 2 days, 1 h estimate);
+  measures are not rates (`3 ayda 2 kilo ver`).
+- Fixed: `every 2nd day` was read as the 2nd of every month; `haftada 3 spor` and `3 haftada 1`
+  were read as a time next week.
+
 ## 0.2.1
 
 - Recurring work window (`her ayın 1-15 arası fatura`): when today is inside the window, the
