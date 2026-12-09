@@ -636,11 +636,14 @@ final List<Rule> rules = [
       return _recurTok(m, Recur('MONTHLY', byMonthDays: [d]));
     },
   ),
-  // Tekrar: "her salı ve perşembe", "every tuesday and thursday".
+  // Tekrar: "her salı ve perşembe", "every tuesday and thursday",
+  // "her hafta pazartesi çarşamba cuma" (ayraçsız liste), "every week on
+  // mon wed fri".
   Rule(
-    r'\b(?:her|every|each)\s+(?<other>other\s+)?' +
+    r'\b(?:her\s+hafta|every\s+week(?:\s+on)?|her|every|each)\s+'
+            r'(?<other>other\s+)?' +
         _wdAny +
-        r'(?:\s*(?:,|ve|and|ile|&)\s*(?:her\s+|every\s+)?' +
+        r'(?:(?:\s*(?:,|ve|and|ile|&)\s*|\s+)(?:her\s+|every\s+)?' +
         _wdAny +
         r')*(?:\s+gun(?:u|leri))?(?![a-z])',
     (m, lang) {
@@ -660,7 +663,7 @@ final List<Rule> rules = [
   Rule(
     r'\b(?:(?:' +
         wdTrAlt +
-        r')\s*(?:,|ve)\s*)*(?:' +
+        r')(?:\s*(?:,|ve)\s*|\s+))*(?:' +
         wdTrAlt +
         r')(?:lari|leri)(?![a-z])',
     (m, lang) => _recurTok(m, Recur('WEEKLY', byDay: _weekdaysIn(m[0]!))),

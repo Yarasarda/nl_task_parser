@@ -1,3 +1,15 @@
+## 0.3.1
+
+- **Weekday lists without separators.** `her hafta pazartesi çarşamba cuma`, `her pazartesi
+  çarşamba cuma`, `pazartesi çarşamba cumaları`, `every monday wednesday friday` and
+  `every week on mon wed fri` repeat on every listed day (was: only the first one).
+- `her hafta` followed by days (`her hafta pazartesi ve perşembe 18:00`) is read as those days,
+  not as "weekly" plus a single date.
+- Short Turkish day names `çrş`, `prş` and `pzr`.
+- **Test dataset.** The table cases moved out of the Dart tests into `data/tr.jsonl` and
+  `data/en.jsonl` (JSON Lines: sentence, reference time, expected fields), usable from any language;
+  see `data/README.md`. Also on Hugging Face as `yarasa/nl-task-sentences`.
+
 ## 0.3.0
 
 - **Rates.** `2 günde 1`, `6 günde 2` (every 3 days), `5 günde 2` (rounded to every 3 days, lower
@@ -10,9 +22,6 @@
   measures are not rates (`3 ayda 2 kilo ver`).
 - **Playground.** `dart run example/try_it.dart` tries your own sentences (one, a file or
   interactively) and shows the recognised parts; sample lists in `example/sentences/` (TR, EN).
-- **Test dataset.** The 382 table cases moved out of the Dart tests into `data/tr.jsonl` and
-  `data/en.jsonl` (JSON Lines: sentence, reference time, expected fields), usable from any language;
-  see `data/README.md`. The tests read them from there.
 - Fixed: `12.11 saat 14 randevu` was read as a 12 h 7 min duration (now 12 Nov 14:00).
 - Fixed: `every 2nd day` was read as the 2nd of every month; `haftada 3 spor` and `3 haftada 1`
   were read as a time next week.

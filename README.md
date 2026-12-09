@@ -101,7 +101,7 @@ expected. A failing line from these lists is the fastest way to a fix.
 
 ## Test dataset
 
-The 382 table cases the tests use are plain JSON Lines in [`data/`](data/): 264 Turkish and 118
+The 390 table cases the tests use are plain JSON Lines in [`data/`](data/): 270 Turkish and 120
 English sentences, each with a reference time and the expected title, dates, duration, recurrence and
 so on. Use them from any language to test another parser or an LLM. Format and contribution notes:
 [`data/README.md`](data/README.md). Also on Hugging Face:
@@ -134,7 +134,7 @@ ayrıştırıcı. Tarih, saat, aralık, süre, son tarih, tekrar (RRULE), öncel
 hatalarını düzeltir. Her parçanın girdideki konumunu ve bir güven skoru döner. Ağ ve model kullanmaz,
 bağımlılığı yoktur.
 
-Testlerdeki 382 vaka (264 Türkçe, 118 İngilizce cümle ve beklenen sonuç) [`data/`](data/) altında
+Testlerdeki 390 vaka (270 Türkçe, 120 İngilizce cümle ve beklenen sonuç) [`data/`](data/) altında
 JSON Lines olarak duruyor; başka ayrıştırıcıları ya da dil modellerini sınamak için kullanılabilir.
 
 Tamamen yerel çalışan planlayıcı uygulamam Plan'ın ayrıştırıcısından ayrılmıştır. Kaynak koddaki belge

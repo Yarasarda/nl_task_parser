@@ -116,3 +116,5 @@
 {"input": "next friday demo", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-23T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
 {"input": "next week friday demo", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-30T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
 {"input": "next week planning", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-26T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "every monday wednesday friday gym", "now": "2026-10-23T10:00", "expect": {"title": "gym", "start": "2026-10-23T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "EN recurrence: day lists"}
+{"input": "every week on mon wed fri gym", "now": "2026-10-23T10:00", "expect": {"title": "gym", "start": "2026-10-23T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "EN recurrence: day lists"}

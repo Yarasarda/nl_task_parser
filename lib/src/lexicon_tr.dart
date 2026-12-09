@@ -9,12 +9,15 @@ const Map<String, int> trWeekdays = {
   'pts': DateTime.monday,
   'sali': DateTime.tuesday,
   'carsamba': DateTime.wednesday,
+  'crs': DateTime.wednesday,
   'persembe': DateTime.thursday,
+  'prs': DateTime.thursday,
   'cuma': DateTime.friday,
   'cumartesi': DateTime.saturday,
   'cmt': DateTime.saturday,
   'cts': DateTime.saturday,
   'pazar': DateTime.sunday,
+  'pzr': DateTime.sunday,
 };
 
 /// Ders programı kısaltmaları. "car", "per" gibi başka dillerde de kelime
