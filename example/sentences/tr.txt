@@ -1,0 +1,76 @@
+# Türkçe örnek cümleler. Kendi cümleni ekleyip dene:
+#   dart run example/try_it.dart -f example/sentences/tr.txt --now 2026-10-23T10:00
+# Yanlış anlaşılan bir cümle bulursan GitHub'da issue aç: cümle + beklediğin sonuç.
+
+# Göreli günler ve saatler
+yarın 15'te diş hekimi
+bugün akşam 8'de annemi ara
+öbür gün sabah koşu
+cuma 14:30 toplantı
+haftaya salı 10da sunum
+3 gün sonra fatura öde
+2 saat sonra çamaşırları as
+yarın öğleden sonra kargo
+
+# Süre, saat aralığı, öncelik, alt görev
+pazartesi 14-16 toplantı: sunum, bütçe
+yarın 15'te dişçi 45 dk
+cumaya kadar rapor 3 saat !!
+acil: vergi beyannamesi
+perşembe 9:00-12:30 laboratuvar
+
+# Mutlak tarihler
+15 aralık sınav
+3 ocak 2027 doğum günü
+12.11 saat 14 randevu
+1 mayıs'ta piknik
+
+# Tekrar
+her salı 19:00 spor
+her gün 8'de ilaç
+hafta içi her gün 7de koşu
+salıları ve perşembeleri yüzme
+her ayın 15'inde kira
+her ayın birini fatura
+her ay sonu rapor
+iki haftada bir pazartesi toplantı
+gün aşırı koşu
+her yıl 12 mart doğum günü
+
+# Oranlar (0.3.0)
+2 günde 1 ilaç iç
+2 günde bir kere koşu
+6 günde 2 koşu
+5 günde 2 koşu
+haftada 3 spor
+haftada 3 gün yürüyüş
+2 haftada 3 antrenman
+ayda 2 temizlik
+yılda 4 bakım
+günde 2 kez su iç
+2 gün arayla sulama
+2 günde 1 saat ders çalış
+2 günde 1 15te koşu
+3 ayda 2 kilo ver
+
+# Tarih aralıkları ve pencereler
+ayın 1'i ile 15'i arasında fatura öde
+pazartesiden cumaya kadar proje
+15-20 aralık tatil
+bu hafta içinde rapor
+ocak boyunca diyet
+her ayın 1-15 arası 20:00 fatura
+
+# Gündelik ay günü yazımları
+her ayın 10unda aidat
+her ayın 27 sinde maaş
+her ayın 1 ve 15inde ödeme
+aylık 15inde abonelik
+
+# Yazım yanlışları
+yrın 9da kahvaltı
+perşmbe 15te dişçi
+2 gunde 1 kosu
+2günde1 koşu
+2 gün de 1 koşu
+slı 18:00 spor

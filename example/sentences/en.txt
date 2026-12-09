@@ -1,0 +1,50 @@
+# English sample sentences. Add your own and try:
+#   dart run example/try_it.dart -f example/sentences/en.txt --now 2026-10-23T10:00
+# Found one it gets wrong? Open a GitHub issue with the sentence and what you expected.
+
+# Relative days and times
+tomorrow 3pm call with Ali
+today at 8 pm call mom
+next tuesday 10am presentation
+in 2 hours hang the laundry
+friday 14:30 meeting
+the day after tomorrow dentist
+
+# Duration, ranges, priority, subtasks
+monday 2-4pm meeting: slides, budget
+tomorrow 9am gym 45 min
+finish thesis by monday 3h !!
+urgent: tax return
+
+# Absolute dates
+dec 15 exam
+january 3 2027 birthday
+on the 1st of may picnic
+
+# Recurrence
+every friday 7pm gym
+every day at 8 medicine
+weekdays 7am run
+tuesdays and thursdays swim
+every month on the 15th rent
+every other monday team sync
+every year march 12 birthday
+
+# Rates (0.3.0)
+every 2 days run
+once every 3 days water plants
+every second day stretch
+twice a week gym
+3 times a week gym
+3x a week gym
+2 times every 6 days yoga
+twice a month review
+
+# Ranges and windows
+between dec 15 and dec 20 vacation
+from nov 2 to nov 6 conference
+dec 15-20 trip
+
+# Typos
+tomorow 9am breakfast
+fridy 3pm call

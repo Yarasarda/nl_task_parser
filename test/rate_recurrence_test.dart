@@ -215,6 +215,18 @@ void main() {
         title: 'kira',
         rrule: 'FREQ=MONTHLY;BYMONTHDAY=2',
       ),
+      // Örnek cümle listesinde bulundu: tarih + "saat 14", süre değil.
+      Case(
+        '12.11 saat 14 randevu',
+        title: 'randevu',
+        start: dt(2026, 11, 12, 14),
+        estimate: null,
+      ),
+      Case(
+        '1,5 saat ders',
+        title: 'ders',
+        estimate: const Duration(minutes: 90),
+      ),
       // Yalın "2 günde" (süre içinde): tekrar değil.
       Case('2 günde bitir rapor', rrule: null),
     ]);

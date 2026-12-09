@@ -71,6 +71,34 @@ interface, so you can swap in another implementation.
 
 More inputs and their output: [`example/example.dart`](example/example.dart).
 
+## Try it on your own sentences
+
+Clone the repo and run the playground. It shows what was recognised (in brackets) and every field:
+
+```console
+$ dart run example/try_it.dart "12.11 saat 14 randevu" --now 2026-10-23T10:00
+"12.11 saat 14 randevu"
+  marked      [12.11]date [saat 14]time randevu
+  title       randevu
+  start       2026-11-12 Thu 14:00
+  confidence  0.90
+```
+
+Run a whole list, one sentence per line (`#` lines are comments):
+
+```console
+$ dart run example/try_it.dart -f example/sentences/tr.txt --now 2026-10-23T10:00
+6 günde 2 koşu        → title="koşu"  start=2026-10-23 Fri 00:00  allDay  FREQ=DAILY;INTERVAL=3  c=0.95
+haftada 3 spor        → title="spor"  start=2026-10-23 Fri 00:00  allDay  FREQ=WEEKLY;BYDAY=MO,WE,FR  c=0.90
+```
+
+With no sentence it asks interactively. Ready-made lists with everyday spellings, typos and tricky
+cases: [`example/sentences/tr.txt`](example/sentences/tr.txt) and
+[`example/sentences/en.txt`](example/sentences/en.txt).
+
+**Found a sentence it gets wrong?** Open an issue with the sentence, the `--now` you used and what you
+expected. A failing line from these lists is the fastest way to a fix.
+
 ## Output model
 
 | Field | Meaning |

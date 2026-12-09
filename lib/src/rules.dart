@@ -763,6 +763,13 @@ final List<Rule> rules = [
           _decimal(m.namedGroup('n')) ??
           numberOf(m.namedGroup('nw') ?? '')?.toDouble();
       if (n == null) return null;
+      // "12.11 saat 14 randevu": gün.ay tarihi + "saat 14", süre değil.
+      final raw = m.namedGroup('n');
+      if (raw != null &&
+          RegExp(r'^\d{1,2}\.\d{2}$').hasMatch(raw) &&
+          RegExp(r'^\s+\d').hasMatch(m.input.substring(m.end))) {
+        return null;
+      }
       var hours = n;
       if (m.namedGroup('buc') != null || m.namedGroup('half') != null) {
         hours += 0.5;
