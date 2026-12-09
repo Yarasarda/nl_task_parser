@@ -268,3 +268,8 @@
 {"input": "her hafta pzt çrş cuma ödev", "now": "2026-10-23T10:00", "expect": {"title": "ödev", "start": "2026-10-23T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "TR tekrar: gün listesi"}
 {"input": "pazartesi çarşamba cumaları yüzme", "now": "2026-10-23T10:00", "expect": {"title": "yüzme", "start": "2026-10-23T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "TR tekrar: gün listesi"}
 {"input": "her hafta salı 18:00 spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "start": "2026-10-27T18:00", "recurrence": "FREQ=WEEKLY;BYDAY=TU"}, "group": "TR tekrar: gün listesi"}
+{"input": "pazartesi çarşamba cuma ders", "now": "2026-10-23T10:00", "expect": {"title": "ders", "start": "2026-10-23T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "TR tekrar: gün listesi"}
+{"input": "salı perşembe 18:00 spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "start": "2026-10-27T18:00", "recurrence": "FREQ=WEEKLY;BYDAY=TU,TH"}, "group": "TR tekrar: gün listesi"}
+{"input": "pzt çrş cuma ödev", "now": "2026-10-23T10:00", "expect": {"title": "ödev", "start": "2026-10-23T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "TR tekrar: gün listesi"}
+{"input": "cuma cumartesi tatil", "now": "2026-10-23T10:00", "expect": {"recurrence": null}, "group": "TR tekrar: gün listesi"}
+{"input": "cuma ve pazartesi arası izin", "now": "2026-10-23T10:00", "expect": {"recurrence": null}, "group": "TR tekrar: gün listesi"}

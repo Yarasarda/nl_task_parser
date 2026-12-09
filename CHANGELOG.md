@@ -5,6 +5,9 @@
   `every week on mon wed fri` repeat on every listed day (was: only the first one).
 - `her hafta` followed by days (`her hafta pazartesi ve perşembe 18:00`) is read as those days,
   not as "weekly" plus a single date.
+- Three or more day names in a row without `her` (`pazartesi çarşamba cuma ders`, `mon wed fri gym`)
+  repeat weekly; two days do so only with a time (`salı perşembe 18:00 spor`), so
+  `cuma cumartesi tatil` and `cuma ve pazartesi arası` stay one-off. Slightly lower confidence.
 - Short Turkish day names `çrş`, `prş` and `pzr`.
 - **Test dataset.** The table cases moved out of the Dart tests into `data/tr.jsonl` and
   `data/en.jsonl` (JSON Lines: sentence, reference time, expected fields), usable from any language;

@@ -122,6 +122,8 @@ final RegExp _wdScan = RegExp(
 final RegExp _firstDigit = RegExp(r'\d');
 final RegExp _spaces = RegExp(r'\s+');
 final RegExp _ordinal = RegExp(r'\d(?:st|nd|rd|th)');
+final RegExp _betweenAfter = RegExp(r'^\s+(?:arasi|arasinda|between)(?![a-z])');
+final RegExp _timeAfter = RegExp(r'^\s+(?:saat\s+)?\d{1,2}(?:[:.]\d{2}|\s*[ap]\.?m)?(?![\d])');
 
 // --- Yardımcılar ----------------------------------------------------------
 
@@ -675,6 +677,29 @@ final List<Rule> rules = [
         wdEnAlt +
         r')s(?![a-z])',
     (m, lang) => _recurTok(m, Recur('WEEKLY', byDay: _weekdaysIn(m[0]!))),
+  ),
+  // Tekrar: "her" olmadan art arda iki ya da daha çok gün adı:
+  // "pazartesi çarşamba cuma ders", "mon wed fri gym". Ders programı gibi
+  // yazılır; tek seferlik okuma da mümkün olduğundan güven biraz düşer.
+  Rule(
+    r'\b' +
+        _wdAny +
+        r'(?:(?:\s*(?:,|ve|and|&)\s*|\s+)' +
+        _wdAny +
+        r')+(?![a-z])',
+    (m, lang) {
+      final days = _weekdaysIn(m[0]!).toSet();
+      final rest = m.input.substring(m.end);
+      // "cuma ve pazartesi arası": aralık, tekrar değil.
+      if (_betweenAfter.hasMatch(rest)) return null;
+      // İki gün tek seferlik de olabilir ("cuma cumartesi tatil"): ancak
+      // ardından saat gelirse ders programı sayılır.
+      if (days.length < 2 || days.length == 2 && !_timeAfter.hasMatch(rest)) {
+        return null;
+      }
+      return _recurTok(m, Recur('WEEKLY', byDay: days.toList()))
+        ..penalty = 0.1;
+    },
   ),
   // Tekrar: "her sabah", "every evening", "akşamları", "mornings".
   Rule(

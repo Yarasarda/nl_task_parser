@@ -1,7 +1,7 @@
 # Test dataset
 
-390 hand-written sentences with the result `nl_task_parser` is expected to give: 270 Turkish
-(`tr.jsonl`), 120 English (`en.jsonl`). They are everyday to-do and calendar phrasings: relative days,
+397 hand-written sentences with the result `nl_task_parser` is expected to give: 275 Turkish
+(`tr.jsonl`), 122 English (`en.jsonl`). They are everyday to-do and calendar phrasings: relative days,
 weekdays, dates, times, ranges, durations, deadlines, recurrence and rates (`2 günde 1`,
 `twice a week`), priority, subtasks, typos and spellings without Turkish letters.
 
