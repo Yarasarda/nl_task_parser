@@ -1,0 +1,118 @@
+{"input": "dentist tomorrow 3pm", "now": "2026-10-23T10:00", "expect": {"title": "dentist", "start": "2026-10-24T15:00", "allDay": false}, "group": "EN relative days"}
+{"input": "call mom today at 6pm", "now": "2026-10-23T10:00", "expect": {"title": "call mom", "start": "2026-10-23T18:00"}, "group": "EN relative days"}
+{"input": "day after tomorrow dentist", "now": "2026-10-23T10:00", "expect": {"title": "dentist", "start": "2026-10-25T00:00", "allDay": true}, "group": "EN relative days"}
+{"input": "pay rent in 3 days", "now": "2026-10-23T10:00", "expect": {"title": "pay rent", "start": "2026-10-26T00:00"}, "group": "EN relative days"}
+{"input": "checkup in 2 weeks", "now": "2026-10-23T10:00", "expect": {"title": "checkup", "start": "2026-11-06T00:00"}, "group": "EN relative days"}
+{"input": "visa renewal 2 weeks from now", "now": "2026-10-23T10:00", "expect": {"title": "visa renewal", "start": "2026-11-06T00:00"}, "group": "EN relative days"}
+{"input": "team sync next week", "now": "2026-10-23T10:00", "expect": {"title": "team sync", "start": "2026-10-26T00:00"}, "group": "EN relative days"}
+{"input": "next friday demo", "now": "2026-10-23T10:00", "expect": {"title": "demo", "start": "2026-10-30T00:00"}, "group": "EN relative days"}
+{"input": "this friday drinks", "now": "2026-10-23T10:00", "expect": {"title": "drinks", "start": "2026-10-23T00:00"}, "group": "EN relative days"}
+{"input": "next week friday review", "now": "2026-10-23T10:00", "expect": {"title": "review", "start": "2026-10-30T00:00"}, "group": "EN relative days"}
+{"input": "friday next week review", "now": "2026-10-23T10:00", "expect": {"title": "review", "start": "2026-10-30T00:00"}, "group": "EN relative days"}
+{"input": "coming tuesday dentist", "now": "2026-10-23T10:00", "expect": {"title": "dentist", "start": "2026-10-27T00:00"}, "group": "EN relative days"}
+{"input": "tmrw gym", "now": "2026-10-23T10:00", "expect": {"title": "gym", "start": "2026-10-24T00:00"}, "group": "EN relative days"}
+{"input": "this weekend hike", "now": "2026-10-23T10:00", "expect": {"title": "hike", "start": "2026-10-24T00:00"}, "group": "EN relative days"}
+{"input": "next month budget", "now": "2026-10-23T10:00", "expect": {"title": "budget", "start": "2026-11-01T00:00"}, "group": "EN relative days"}
+{"input": "monday standup", "now": "2026-10-23T10:00", "expect": {"title": "standup", "start": "2026-10-26T00:00"}, "group": "EN weekdays"}
+{"input": "lunch with Sam on monday at noon", "now": "2026-10-23T10:00", "expect": {"title": "lunch with Sam", "start": "2026-10-26T12:00"}, "group": "EN weekdays"}
+{"input": "friday 3pm call", "now": "2026-10-23T10:00", "expect": {"title": "call", "start": "2026-10-23T15:00"}, "group": "EN weekdays"}
+{"input": "Wed 10am dentist", "now": "2026-10-23T10:00", "expect": {"title": "dentist", "start": "2026-10-28T10:00"}, "group": "EN weekdays"}
+{"input": "sat morning hike", "now": "2026-10-23T10:00", "expect": {"title": "hike", "start": "2026-10-24T09:00"}, "group": "EN weekdays"}
+{"input": "on thursday meet Ana", "now": "2026-10-23T10:00", "expect": {"title": "meet Ana", "start": "2026-10-29T00:00"}, "group": "EN weekdays"}
+{"input": "talk to John on friday", "now": "2026-10-23T10:00", "expect": {"title": "talk to John", "start": "2026-10-30T00:00"}, "group": "EN weekdays"}
+{"input": "dinner march 12", "now": "2026-10-23T10:00", "expect": {"title": "dinner", "start": "2027-03-12T00:00"}, "group": "EN absolute dates"}
+{"input": "flight 12 march", "now": "2026-10-23T10:00", "expect": {"title": "flight", "start": "2027-03-12T00:00"}, "group": "EN absolute dates"}
+{"input": "exam mar 12th", "now": "2026-10-23T10:00", "expect": {"title": "exam", "start": "2027-03-12T00:00"}, "group": "EN absolute dates"}
+{"input": "conference march 12, 2027", "now": "2026-10-23T10:00", "expect": {"title": "conference", "start": "2027-03-12T00:00"}, "group": "EN absolute dates"}
+{"input": "trip on the 12th of march", "now": "2026-10-23T10:00", "expect": {"title": "trip", "start": "2027-03-12T00:00"}, "group": "EN absolute dates"}
+{"input": "party dec 31", "now": "2026-10-23T10:00", "expect": {"title": "party", "start": "2026-12-31T00:00"}, "group": "EN absolute dates"}
+{"input": "renew passport 2027-01-15", "now": "2026-10-23T10:00", "expect": {"title": "renew passport", "start": "2027-01-15T00:00"}, "group": "EN absolute dates"}
+{"input": "move on the 30th", "now": "2026-10-23T10:00", "expect": {"title": "move", "start": "2026-10-30T00:00"}, "group": "EN absolute dates"}
+{"input": "submit essay until 12 march", "now": "2026-10-23T10:00", "expect": {"title": "submit essay", "start": null, "deadline": "2027-03-12T23:59"}, "group": "EN absolute dates"}
+{"input": "gym 3:30 pm", "now": "2026-10-23T10:00", "expect": {"title": "gym", "start": "2026-10-23T15:30"}, "group": "EN times"}
+{"input": "meeting at 9", "now": "2026-10-23T10:00", "expect": {"title": "meeting", "start": "2026-10-24T09:00"}, "group": "EN times"}
+{"input": "meeting at 11", "now": "2026-10-23T10:00", "expect": {"title": "meeting", "start": "2026-10-23T11:00"}, "group": "EN times"}
+{"input": "call at 2", "now": "2026-10-23T10:00", "expect": {"title": "call", "start": "2026-10-23T14:00"}, "group": "EN times"}
+{"input": "breakfast 7:45am", "now": "2026-10-23T10:00", "expect": {"title": "breakfast", "start": "2026-10-24T07:45"}, "group": "EN times"}
+{"input": "check oven 3 p.m.", "now": "2026-10-23T10:00", "expect": {"title": "check oven", "start": "2026-10-23T15:00"}, "group": "EN times"}
+{"input": "dinner at 8 in the evening", "now": "2026-10-23T10:00", "expect": {"title": "dinner", "start": "2026-10-23T20:00"}, "group": "EN times"}
+{"input": "dinner tonight", "now": "2026-10-23T10:00", "expect": {"title": "dinner", "start": "2026-10-23T19:00"}, "group": "EN times"}
+{"input": "call dad in 2 hours", "now": "2026-10-23T10:00", "expect": {"title": "call dad", "start": "2026-10-23T12:00"}, "group": "EN times"}
+{"input": "tea in 30 minutes", "now": "2026-10-23T10:00", "expect": {"title": "tea", "start": "2026-10-23T10:30"}, "group": "EN times"}
+{"input": "run tomorrow morning", "now": "2026-10-23T10:00", "expect": {"title": "run", "start": "2026-10-24T09:00"}, "group": "EN times"}
+{"input": "nap this afternoon", "now": "2026-10-23T10:00", "expect": {"title": "nap", "start": "2026-10-23T15:00"}, "group": "EN times"}
+{"input": "movie at 9pm tomorrow", "now": "2026-10-23T10:00", "expect": {"title": "movie", "start": "2026-10-24T21:00"}, "group": "EN times"}
+{"input": "lunch at noon", "now": "2026-10-23T10:00", "expect": {"title": "lunch", "start": "2026-10-23T12:00"}, "group": "EN times"}
+{"input": "dinner with mom in the evening", "now": "2026-10-23T10:00", "expect": {"title": "dinner with mom", "start": "2026-10-23T19:00"}, "group": "EN times"}
+{"input": "Meeting with Design Team at 3pm", "now": "2026-10-23T10:00", "expect": {"title": "Meeting with Design Team", "start": "2026-10-23T15:00"}, "group": "EN times"}
+{"input": "workshop 3-5pm", "now": "2026-10-23T10:00", "expect": {"title": "workshop", "start": "2026-10-23T15:00", "end": "2026-10-23T17:00", "duration": 120}, "group": "EN ranges"}
+{"input": "office hours from 2 to 4", "now": "2026-10-23T10:00", "expect": {"title": "office hours", "start": "2026-10-23T14:00", "end": "2026-10-23T16:00"}, "group": "EN ranges"}
+{"input": "call between 2 and 4", "now": "2026-10-23T10:00", "expect": {"title": "call", "start": "2026-10-23T14:00", "end": "2026-10-23T16:00"}, "group": "EN ranges"}
+{"input": "meeting 10:00-11:30 tomorrow", "now": "2026-10-23T10:00", "expect": {"title": "meeting", "start": "2026-10-24T10:00", "end": "2026-10-24T11:30"}, "group": "EN ranges"}
+{"input": "shift 9am-5pm monday", "now": "2026-10-23T10:00", "expect": {"title": "shift", "start": "2026-10-26T09:00", "end": "2026-10-26T17:00"}, "group": "EN ranges"}
+{"input": "class 11-1", "now": "2026-10-23T10:00", "expect": {"title": "class", "start": "2026-10-23T11:00", "end": "2026-10-23T13:00"}, "group": "EN ranges"}
+{"input": "study 2pm to 4pm", "now": "2026-10-23T10:00", "expect": {"title": "study", "start": "2026-10-23T14:00", "end": "2026-10-23T16:00"}, "group": "EN ranges"}
+{"input": "workshop 11-2pm", "now": "2026-10-23T10:00", "expect": {"start": "2026-10-23T11:00", "end": "2026-10-23T14:00"}, "group": "EN ranges"}
+{"input": "deep work 2 hours tomorrow 9am", "now": "2026-10-23T10:00", "expect": {"title": "deep work", "start": "2026-10-24T09:00", "end": "2026-10-24T11:00", "duration": 120}, "group": "EN durations"}
+{"input": "read 90 min", "now": "2026-10-23T10:00", "expect": {"title": "read", "start": null, "estimate": 90}, "group": "EN durations"}
+{"input": "1.5 hours piano", "now": "2026-10-23T10:00", "expect": {"title": "piano", "estimate": 90}, "group": "EN durations"}
+{"input": "piano 1h30m", "now": "2026-10-23T10:00", "expect": {"title": "piano", "estimate": 90}, "group": "EN durations"}
+{"input": "half an hour stretching", "now": "2026-10-23T10:00", "expect": {"title": "stretching", "estimate": 30}, "group": "EN durations"}
+{"input": "an hour of email", "now": "2026-10-23T10:00", "expect": {"title": "email", "estimate": 60}, "group": "EN durations"}
+{"input": "write essay 3 hours by friday", "now": "2026-10-23T10:00", "expect": {"title": "write essay", "start": null, "estimate": 180, "deadline": "2026-10-30T23:59"}, "group": "EN durations"}
+{"input": "presentation tomorrow 2pm for 45 minutes", "now": "2026-10-23T10:00", "expect": {"title": "presentation", "start": "2026-10-24T14:00", "duration": 45}, "group": "EN durations"}
+{"input": "water plants every day", "now": "2026-10-23T10:00", "expect": {"title": "water plants", "allDay": true, "recurrence": "FREQ=DAILY"}, "group": "EN recurrence"}
+{"input": "yoga every tuesday", "now": "2026-10-23T10:00", "expect": {"title": "yoga", "start": "2026-10-27T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=TU"}, "group": "EN recurrence"}
+{"input": "piano every tuesday and thursday 5pm", "now": "2026-10-23T10:00", "expect": {"title": "piano", "start": "2026-10-27T17:00", "recurrence": "FREQ=WEEKLY;BYDAY=TU,TH"}, "group": "EN recurrence"}
+{"input": "standup every weekday 9:30", "now": "2026-10-23T10:00", "expect": {"title": "standup", "start": "2026-10-26T09:30", "recurrence": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"}, "group": "EN recurrence"}
+{"input": "brunch weekends", "now": "2026-10-23T10:00", "expect": {"title": "brunch", "start": "2026-10-24T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=SA,SU"}, "group": "EN recurrence"}
+{"input": "gym on weekdays at 7am", "now": "2026-10-23T10:00", "expect": {"title": "gym", "start": "2026-10-26T07:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"}, "group": "EN recurrence"}
+{"input": "review weekly", "now": "2026-10-23T10:00", "expect": {"title": "review", "recurrence": "FREQ=WEEKLY"}, "group": "EN recurrence"}
+{"input": "rent monthly", "now": "2026-10-23T10:00", "expect": {"title": "rent", "recurrence": "FREQ=MONTHLY"}, "group": "EN recurrence"}
+{"input": "invoice monthly on the 15th", "now": "2026-10-23T10:00", "expect": {"title": "invoice", "start": "2026-11-15T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=15"}, "group": "EN recurrence"}
+{"input": "pay rent on the 1st of every month", "now": "2026-10-23T10:00", "expect": {"title": "pay rent", "start": "2026-11-01T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1"}, "group": "EN recurrence"}
+{"input": "every other week team retro", "now": "2026-10-23T10:00", "expect": {"title": "team retro", "recurrence": "FREQ=WEEKLY;INTERVAL=2"}, "group": "EN recurrence"}
+{"input": "biweekly sync", "now": "2026-10-23T10:00", "expect": {"title": "sync", "recurrence": "FREQ=WEEKLY;INTERVAL=2"}, "group": "EN recurrence"}
+{"input": "every 3 days water cactus", "now": "2026-10-23T10:00", "expect": {"title": "water cactus", "recurrence": "FREQ=DAILY;INTERVAL=3"}, "group": "EN recurrence"}
+{"input": "every morning 7am run", "now": "2026-10-23T10:00", "expect": {"title": "run", "start": "2026-10-24T07:00", "recurrence": "FREQ=DAILY"}, "group": "EN recurrence"}
+{"input": "tuesdays and thursdays swim", "now": "2026-10-23T10:00", "expect": {"title": "swim", "recurrence": "FREQ=WEEKLY;BYDAY=TU,TH"}, "group": "EN recurrence"}
+{"input": "standup daily 9:30", "now": "2026-10-23T10:00", "expect": {"title": "standup", "start": "2026-10-24T09:30", "recurrence": "FREQ=DAILY"}, "group": "EN recurrence"}
+{"input": "birthday every year march 12", "now": "2026-10-23T10:00", "expect": {"title": "birthday", "start": "2027-03-12T00:00", "recurrence": "FREQ=YEARLY"}, "group": "EN recurrence"}
+{"input": "every other tuesday book club", "now": "2026-10-23T10:00", "expect": {"title": "book club", "start": "2026-10-27T00:00", "recurrence": "FREQ=WEEKLY;INTERVAL=2;BYDAY=TU"}, "group": "EN recurrence"}
+{"input": "urgent fix login bug", "now": "2026-10-23T10:00", "expect": {"title": "fix login bug", "priority": 3}, "group": "EN priority"}
+{"input": "important: renew passport", "now": "2026-10-23T10:00", "expect": {"title": "renew passport", "priority": 2}, "group": "EN priority"}
+{"input": "taxes high priority", "now": "2026-10-23T10:00", "expect": {"title": "taxes", "priority": 3}, "group": "EN priority"}
+{"input": "!!! server down", "now": "2026-10-23T10:00", "expect": {"title": "server down", "priority": 3}, "group": "EN priority"}
+{"input": "buy milk !", "now": "2026-10-23T10:00", "expect": {"title": "buy milk", "priority": 1}, "group": "EN priority"}
+{"input": "low priority clean garage", "now": "2026-10-23T10:00", "expect": {"title": "clean garage", "priority": 1}, "group": "EN priority"}
+{"input": "asap send invoice", "now": "2026-10-23T10:00", "expect": {"title": "send invoice", "priority": 3}, "group": "EN priority"}
+{"input": "submit report by friday 5pm !", "now": "2026-10-23T10:00", "expect": {"title": "submit report", "start": null, "deadline": "2026-10-23T17:00", "priority": 1}, "group": "EN deadlines"}
+{"input": "finish slides before monday", "now": "2026-10-23T10:00", "expect": {"title": "finish slides", "deadline": "2026-10-25T23:59"}, "group": "EN deadlines"}
+{"input": "essay due tomorrow", "now": "2026-10-23T10:00", "expect": {"title": "essay", "deadline": "2026-10-24T23:59"}, "group": "EN deadlines"}
+{"input": "taxes due by march 15", "now": "2026-10-23T10:00", "expect": {"title": "taxes", "deadline": "2027-03-15T23:59"}, "group": "EN deadlines"}
+{"input": "apply until next friday", "now": "2026-10-23T10:00", "expect": {"title": "apply", "deadline": "2026-10-30T23:59"}, "group": "EN deadlines"}
+{"input": "reply within 3 days", "now": "2026-10-23T10:00", "expect": {"title": "reply", "start": null, "deadline": "2026-10-26T23:59"}, "group": "EN deadlines"}
+{"input": "pay bill by 5pm", "now": "2026-10-23T10:00", "expect": {"title": "pay bill", "deadline": "2026-10-23T17:00"}, "group": "EN deadlines"}
+{"input": "invoice by end of month", "now": "2026-10-23T10:00", "expect": {"title": "invoice", "deadline": "2026-10-31T23:59"}, "group": "EN deadlines"}
+{"input": "groceries: milk, eggs and bread", "now": "2026-10-23T10:00", "expect": {"title": "groceries", "subtasks": ["milk", "eggs", "bread"]}, "group": "EN subtasks"}
+{"input": "packing list: passport, charger; adapter", "now": "2026-10-23T10:00", "expect": {"title": "packing list", "subtasks": ["passport", "charger", "adapter"]}, "group": "EN subtasks"}
+{"input": "note: call back", "now": "2026-10-23T10:00", "expect": {"subtasks": []}, "group": "EN subtasks"}
+{"input": "nov 15-20 trip", "now": "2026-10-23T10:00", "expect": {"title": "trip", "start": "2026-11-15T00:00", "end": "2026-11-20T00:00", "allDay": true}, "group": "EN date ranges"}
+{"input": "between nov 15 and nov 20 report", "now": "2026-10-23T10:00", "expect": {"title": "report", "start": null, "deadline": "2026-11-20T23:59", "notBefore": "2026-11-15T00:00"}, "group": "EN date ranges"}
+{"input": "from nov 2 to nov 6 vacation", "now": "2026-10-23T10:00", "expect": {"title": "vacation", "start": "2026-11-02T00:00", "end": "2026-11-06T00:00", "allDay": true}, "group": "EN date ranges"}
+{"input": "twice a week gym", "now": "2026-10-23T10:00", "expect": {"title": "gym", "recurrence": "FREQ=WEEKLY;BYDAY=MO,TH"}, "group": "rate: English"}
+{"input": "3 times a week gym", "now": "2026-10-23T10:00", "expect": {"title": "gym", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "rate: English"}
+{"input": "three times a week gym", "now": "2026-10-23T10:00", "expect": {"title": "gym", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "rate: English"}
+{"input": "3x a week gym", "now": "2026-10-23T10:00", "expect": {"title": "gym", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "rate: English"}
+{"input": "once every 3 days water plants", "now": "2026-10-23T10:00", "expect": {"title": "water plants", "recurrence": "FREQ=DAILY;INTERVAL=3"}, "group": "rate: English"}
+{"input": "2 times every 6 days stretch", "now": "2026-10-23T10:00", "expect": {"title": "stretch", "recurrence": "FREQ=DAILY;INTERVAL=3"}, "group": "rate: English"}
+{"input": "twice a month review", "now": "2026-10-23T10:00", "expect": {"title": "review", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1,15"}, "group": "rate: English"}
+{"input": "every second day run", "now": "2026-10-23T10:00", "expect": {"title": "run", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "rate: English"}
+{"input": "every 2nd day run", "now": "2026-10-23T10:00", "expect": {"title": "run", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "rate: English"}
+{"input": "every third week sync", "now": "2026-10-23T10:00", "expect": {"title": "sync", "recurrence": "FREQ=WEEKLY;INTERVAL=3"}, "group": "rate: English"}
+{"input": "every 2nd of the month rent", "now": "2026-10-23T10:00", "expect": {"title": "rent", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=2"}, "group": "rate: English"}
+{"input": "next friday review", "now": "2026-12-31T15:00", "expect": {"start": "2027-01-01T00:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "new year party tonight 11pm", "now": "2026-12-31T15:00", "expect": {"start": "2026-12-31T23:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "next friday demo", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-23T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "next week friday demo", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-30T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "next week planning", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-26T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}

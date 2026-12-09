@@ -99,6 +99,13 @@ cases: [`example/sentences/tr.txt`](example/sentences/tr.txt) and
 **Found a sentence it gets wrong?** Open an issue with the sentence, the `--now` you used and what you
 expected. A failing line from these lists is the fastest way to a fix.
 
+## Test dataset
+
+The 382 table cases the tests use are plain JSON Lines in [`data/`](data/): 264 Turkish and 118
+English sentences, each with a reference time and the expected title, dates, duration, recurrence and
+so on. Use them from any language to test another parser or an LLM. Format and contribution notes:
+[`data/README.md`](data/README.md).
+
 ## Output model
 
 | Field | Meaning |
@@ -125,6 +132,9 @@ Düz cümleyle yazılan planı (`yarın 15'te diş hekimi 45 dk`) yapılandırı
 ayrıştırıcı. Tarih, saat, aralık, süre, son tarih, tekrar (RRULE), öncelik ve alt görevleri tanır. Yazım
 hatalarını düzeltir. Her parçanın girdideki konumunu ve bir güven skoru döner. Ağ ve model kullanmaz,
 bağımlılığı yoktur.
+
+Testlerdeki 382 vaka (264 Türkçe, 118 İngilizce cümle ve beklenen sonuç) [`data/`](data/) altında
+JSON Lines olarak duruyor; başka ayrıştırıcıları ya da dil modellerini sınamak için kullanılabilir.
 
 Tamamen yerel çalışan planlayıcı uygulamam Plan'ın ayrıştırıcısından ayrılmıştır. Kaynak koddaki belge
 yorumları Türkçedir.

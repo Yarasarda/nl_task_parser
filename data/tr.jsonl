@@ -1,0 +1,264 @@
+{"input": "bugün market", "now": "2026-10-23T10:00", "expect": {"title": "market", "start": "2026-10-23T00:00", "allDay": true}, "group": "TR göreli günler"}
+{"input": "bugün 15:00 toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-23T15:00", "allDay": false}, "group": "TR göreli günler"}
+{"input": "yarın 15'te diş hekimi", "now": "2026-10-23T10:00", "expect": {"title": "diş hekimi", "start": "2026-10-24T15:00"}, "group": "TR göreli günler"}
+{"input": "yarına kadar ödev", "now": "2026-10-23T10:00", "expect": {"title": "ödev", "start": null, "deadline": "2026-10-24T23:59"}, "group": "TR göreli günler"}
+{"input": "öbür gün berber", "now": "2026-10-23T10:00", "expect": {"title": "berber", "start": "2026-10-25T00:00"}, "group": "TR göreli günler"}
+{"input": "obur gun berber", "now": "2026-10-23T10:00", "expect": {"title": "berber", "start": "2026-10-25T00:00"}, "group": "TR göreli günler"}
+{"input": "yarından sonra sınav", "now": "2026-10-23T10:00", "expect": {"title": "sınav", "start": "2026-10-25T00:00"}, "group": "TR göreli günler"}
+{"input": "3 gün sonra fatura öde", "now": "2026-10-23T10:00", "expect": {"title": "fatura öde", "start": "2026-10-26T00:00"}, "group": "TR göreli günler"}
+{"input": "iki hafta sonra kontrol", "now": "2026-10-23T10:00", "expect": {"title": "kontrol", "start": "2026-11-06T00:00"}, "group": "TR göreli günler"}
+{"input": "2 ay sonra diş kontrolü", "now": "2026-10-23T10:00", "expect": {"title": "diş kontrolü", "start": "2026-12-23T00:00"}, "group": "TR göreli günler"}
+{"input": "haftaya toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-26T00:00", "allDay": true}, "group": "TR göreli günler"}
+{"input": "gelecek hafta bütçe", "now": "2026-10-23T10:00", "expect": {"title": "bütçe", "start": "2026-10-26T00:00"}, "group": "TR göreli günler"}
+{"input": "haftaya cuma sunum", "now": "2026-10-23T10:00", "expect": {"title": "sunum", "start": "2026-10-30T00:00"}, "group": "TR göreli günler"}
+{"input": "haftaya bugün kahve", "now": "2026-10-23T10:00", "expect": {"title": "kahve", "start": "2026-10-30T00:00"}, "group": "TR göreli günler"}
+{"input": "gelecek pazartesi rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2026-10-26T00:00"}, "group": "TR göreli günler"}
+{"input": "önümüzdeki salı seminer", "now": "2026-10-23T10:00", "expect": {"title": "seminer", "start": "2026-10-27T00:00"}, "group": "TR göreli günler"}
+{"input": "gelecek hafta çarşamba sunum", "now": "2026-10-23T10:00", "expect": {"title": "sunum", "start": "2026-10-28T00:00"}, "group": "TR göreli günler"}
+{"input": "bu cuma parti", "now": "2026-10-23T10:00", "expect": {"title": "parti", "start": "2026-10-23T00:00"}, "group": "TR göreli günler"}
+{"input": "bu pazar piknik", "now": "2026-10-23T10:00", "expect": {"title": "piknik", "start": "2026-10-25T00:00"}, "group": "TR göreli günler"}
+{"input": "hafta sonu sinema", "now": "2026-10-23T10:00", "expect": {"title": "sinema", "start": "2026-10-24T00:00"}, "group": "TR göreli günler"}
+{"input": "gelecek ay vize", "now": "2026-10-23T10:00", "expect": {"title": "vize", "start": "2026-11-01T00:00"}, "group": "TR göreli günler"}
+{"input": "ay sonuna kadar fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "start": null, "deadline": "2026-10-31T23:59"}, "group": "TR göreli günler"}
+{"input": "salıya sunum", "now": "2026-10-23T10:00", "expect": {"title": "sunum", "start": "2026-10-27T00:00", "allDay": true}, "group": "TR gün adları"}
+{"input": "sali kuaför", "now": "2026-10-23T10:00", "expect": {"title": "kuaför", "start": "2026-10-27T00:00"}, "group": "TR gün adları"}
+{"input": "carsamba spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "start": "2026-10-28T00:00"}, "group": "TR gün adları"}
+{"input": "persembe 10:00 lab", "now": "2026-10-23T10:00", "expect": {"title": "lab", "start": "2026-10-29T10:00"}, "group": "TR gün adları"}
+{"input": "Perşembe'ye kadar ödev", "now": "2026-10-23T10:00", "expect": {"title": "ödev", "start": null, "deadline": "2026-10-29T23:59"}, "group": "TR gün adları"}
+{"input": "pazartesiye kadar başvuru", "now": "2026-10-23T10:00", "expect": {"title": "başvuru", "deadline": "2026-10-26T23:59"}, "group": "TR gün adları"}
+{"input": "cuma günü saat 3'te toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-23T15:00"}, "group": "TR gün adları"}
+{"input": "cuma toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-30T00:00"}, "group": "TR gün adları"}
+{"input": "cuma 9'da kahvaltı", "now": "2026-10-23T10:00", "expect": {"title": "kahvaltı", "start": "2026-10-30T09:00"}, "group": "TR gün adları"}
+{"input": "Cumartesi yüzme", "now": "2026-10-23T10:00", "expect": {"title": "yüzme", "start": "2026-10-24T00:00"}, "group": "TR gün adları"}
+{"input": "PAZAR kahvaltı", "now": "2026-10-23T10:00", "expect": {"title": "kahvaltı", "start": "2026-10-25T00:00"}, "group": "TR gün adları"}
+{"input": "pazar günü aile yemeği", "now": "2026-10-23T10:00", "expect": {"title": "aile yemeği", "start": "2026-10-25T00:00"}, "group": "TR gün adları"}
+{"input": "cuma akşamı parti", "now": "2026-10-23T10:00", "expect": {"title": "parti", "start": "2026-10-23T19:00"}, "group": "TR gün adları"}
+{"input": "cumartesi sabah 10 maç", "now": "2026-10-23T10:00", "expect": {"title": "maç", "start": "2026-10-24T10:00"}, "group": "TR gün adları"}
+{"input": "12 mart doğum günü", "now": "2026-10-23T10:00", "expect": {"title": "doğum günü", "start": "2027-03-12T00:00", "allDay": true}, "group": "TR mutlak tarihler"}
+{"input": "12 mart 2027 düğün", "now": "2026-10-23T10:00", "expect": {"title": "düğün", "start": "2027-03-12T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "fizik finali 12 ocak 09.30", "now": "2026-10-23T10:00", "expect": {"title": "fizik finali", "start": "2027-01-12T09:30", "allDay": false}, "group": "TR mutlak tarihler"}
+{"input": "5 kasım vize", "now": "2026-10-23T10:00", "expect": {"title": "vize", "start": "2026-11-05T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "1 ocak'ta tatil", "now": "2026-10-23T10:00", "expect": {"title": "tatil", "start": "2027-01-01T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "30 ekim sunum", "now": "2026-10-23T10:00", "expect": {"title": "sunum", "start": "2026-10-30T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "23 ekim rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2026-10-23T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "22 ekim rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2027-10-22T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "12.03 sınav", "now": "2026-10-23T10:00", "expect": {"title": "sınav", "start": "2027-03-12T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "12.03.2027 vize", "now": "2026-10-23T10:00", "expect": {"title": "vize", "start": "2027-03-12T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "05.11.26 seminer", "now": "2026-10-23T10:00", "expect": {"title": "seminer", "start": "2026-11-05T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "12/03 randevu", "now": "2026-10-23T10:00", "expect": {"title": "randevu", "start": "2027-03-12T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "2027-03-12 tatil", "now": "2026-10-23T10:00", "expect": {"title": "tatil", "start": "2027-03-12T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "15 mart'a kadar başvuru", "now": "2026-10-23T10:00", "expect": {"title": "başvuru", "deadline": "2027-03-15T23:59"}, "group": "TR mutlak tarihler"}
+{"input": "fizik vizesi 5 kasım saat 13.30", "now": "2026-10-23T10:00", "expect": {"title": "fizik vizesi", "start": "2026-11-05T13:30"}, "group": "TR mutlak tarihler"}
+{"input": "29 şubat", "now": "2026-10-23T10:00", "expect": {"start": "2028-02-29T00:00"}, "group": "TR mutlak tarihler"}
+{"input": "15:30 kahve", "now": "2026-10-23T10:00", "expect": {"title": "kahve", "start": "2026-10-23T15:30"}, "group": "TR saatler"}
+{"input": "15.30'da kahve", "now": "2026-10-23T10:00", "expect": {"title": "kahve", "start": "2026-10-23T15:30"}, "group": "TR saatler"}
+{"input": "15:30'da kahve", "now": "2026-10-23T10:00", "expect": {"title": "kahve", "start": "2026-10-23T15:30"}, "group": "TR saatler"}
+{"input": "saat 3 toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-23T15:00"}, "group": "TR saatler"}
+{"input": "saat 9da ders", "now": "2026-10-23T10:00", "expect": {"title": "ders", "start": "2026-10-24T09:00"}, "group": "TR saatler"}
+{"input": "3'te veli toplantısı", "now": "2026-10-23T10:00", "expect": {"title": "veli toplantısı", "start": "2026-10-23T15:00"}, "group": "TR saatler"}
+{"input": "11'de toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-23T11:00"}, "group": "TR saatler"}
+{"input": "akşam 8'de yemek", "now": "2026-10-23T10:00", "expect": {"title": "yemek", "start": "2026-10-23T20:00"}, "group": "TR saatler"}
+{"input": "sabah 9 koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "start": "2026-10-24T09:00"}, "group": "TR saatler"}
+{"input": "öğlen yemek", "now": "2026-10-23T10:00", "expect": {"title": "yemek", "start": "2026-10-23T12:00"}, "group": "TR saatler"}
+{"input": "öğle yemeği", "now": "2026-10-23T10:00", "expect": {"title": "yemeği", "start": "2026-10-23T12:00"}, "group": "TR saatler"}
+{"input": "öğleden sonra 3 doktor", "now": "2026-10-23T10:00", "expect": {"title": "doktor", "start": "2026-10-23T15:00"}, "group": "TR saatler"}
+{"input": "gece 11 film", "now": "2026-10-23T10:00", "expect": {"title": "film", "start": "2026-10-23T23:00"}, "group": "TR saatler"}
+{"input": "yarın akşam sinema", "now": "2026-10-23T10:00", "expect": {"title": "sinema", "start": "2026-10-24T19:00"}, "group": "TR saatler"}
+{"input": "annemi ara akşam", "now": "2026-10-23T10:00", "expect": {"title": "annemi ara", "start": "2026-10-23T19:00"}, "group": "TR saatler"}
+{"input": "yarın sabah 7 uçuş", "now": "2026-10-23T10:00", "expect": {"title": "uçuş", "start": "2026-10-24T07:00"}, "group": "TR saatler"}
+{"input": "akşam saat 9'da maç", "now": "2026-10-23T10:00", "expect": {"title": "maç", "start": "2026-10-23T21:00"}, "group": "TR saatler"}
+{"input": "bu akşam 8'de konser", "now": "2026-10-23T10:00", "expect": {"title": "konser", "start": "2026-10-23T20:00"}, "group": "TR saatler"}
+{"input": "15:00 gibi kahve", "now": "2026-10-23T10:00", "expect": {"title": "kahve", "start": "2026-10-23T15:00"}, "group": "TR saatler"}
+{"input": "saat 5'e kadar başvuru", "now": "2026-10-23T10:00", "expect": {"title": "başvuru", "start": null, "deadline": "2026-10-23T17:00"}, "group": "TR saatler"}
+{"input": "akşama kadar bitir", "now": "2026-10-23T10:00", "expect": {"title": "bitir", "deadline": "2026-10-23T19:00"}, "group": "TR saatler"}
+{"input": "yarın 15 toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-24T15:00"}, "group": "TR saatler"}
+{"input": "cuma 10.10 sunum", "now": "2026-10-23T10:00", "expect": {"title": "sunum", "start": "2026-10-23T10:10"}, "group": "TR saatler"}
+{"input": "yarın 09:30 03:00 değil", "now": "2026-10-23T10:00", "expect": {"start": "2026-10-24T09:30"}, "group": "TR saatler"}
+{"input": "cuma 14-16 kimya lab", "now": "2026-10-23T10:00", "expect": {"title": "kimya lab", "start": "2026-10-23T14:00", "end": "2026-10-23T16:00", "duration": 120}, "group": "TR aralıklar"}
+{"input": "14:00-15:30 toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-23T14:00", "end": "2026-10-23T15:30"}, "group": "TR aralıklar"}
+{"input": "14.00–15.30 arası seminer", "now": "2026-10-23T10:00", "expect": {"title": "seminer", "start": "2026-10-23T14:00", "end": "2026-10-23T15:30"}, "group": "TR aralıklar"}
+{"input": "saat 10-12 ders", "now": "2026-10-23T10:00", "expect": {"title": "ders", "start": "2026-10-24T10:00", "end": "2026-10-24T12:00"}, "group": "TR aralıklar"}
+{"input": "14'ten 16'ya kadar nöbet", "now": "2026-10-23T10:00", "expect": {"title": "nöbet", "start": "2026-10-23T14:00", "end": "2026-10-23T16:00", "deadline": null}, "group": "TR aralıklar"}
+{"input": "10 ile 12 arası ders", "now": "2026-10-23T10:00", "expect": {"title": "ders", "start": "2026-10-24T10:00", "end": "2026-10-24T12:00"}, "group": "TR aralıklar"}
+{"input": "yarın 9-17 staj", "now": "2026-10-23T10:00", "expect": {"title": "staj", "start": "2026-10-24T09:00", "end": "2026-10-24T17:00"}, "group": "TR aralıklar"}
+{"input": "akşam 8-10 arası parti", "now": "2026-10-23T10:00", "expect": {"title": "parti", "start": "2026-10-23T20:00", "end": "2026-10-23T22:00"}, "group": "TR aralıklar"}
+{"input": "2-4 arası etüt", "now": "2026-10-23T10:00", "expect": {"title": "etüt", "start": "2026-10-23T14:00", "end": "2026-10-23T16:00"}, "group": "TR aralıklar"}
+{"input": "gece 23-01 nöbet", "now": "2026-10-23T10:00", "expect": {"start": "2026-10-23T23:00", "end": "2026-10-24T01:00"}, "group": "TR aralıklar"}
+{"input": "toplantı 2 saat yarın 10'da", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-24T10:00", "end": "2026-10-24T12:00", "duration": 120, "estimate": null}, "group": "TR süreler"}
+{"input": "45 dk yürüyüş", "now": "2026-10-23T10:00", "expect": {"title": "yürüyüş", "start": null, "duration": null, "estimate": 45}, "group": "TR süreler"}
+{"input": "45 dakika kitap", "now": "2026-10-23T10:00", "expect": {"title": "kitap", "estimate": 45}, "group": "TR süreler"}
+{"input": "1,5 saat okuma", "now": "2026-10-23T10:00", "expect": {"title": "okuma", "estimate": 90}, "group": "TR süreler"}
+{"input": "yarım saat meditasyon", "now": "2026-10-23T10:00", "expect": {"title": "meditasyon", "estimate": 30}, "group": "TR süreler"}
+{"input": "bir buçuk saat ders çalış", "now": "2026-10-23T10:00", "expect": {"title": "ders çalış", "estimate": 90}, "group": "TR süreler"}
+{"input": "1 saat 30 dakika antrenman", "now": "2026-10-23T10:00", "expect": {"title": "antrenman", "estimate": 90}, "group": "TR süreler"}
+{"input": "yarın 14:00 2 saatlik sınav", "now": "2026-10-23T10:00", "expect": {"title": "sınav", "start": "2026-10-24T14:00", "duration": 120}, "group": "TR süreler"}
+{"input": "yarın 2 saat kitap", "now": "2026-10-23T10:00", "expect": {"start": "2026-10-24T00:00", "allDay": true, "duration": null, "estimate": 120}, "group": "TR süreler"}
+{"input": "tez taslağı 6 saat cumaya kadar !!", "now": "2026-10-23T10:00", "expect": {"title": "tez taslağı", "start": null, "estimate": 360, "deadline": "2026-10-30T23:59", "priority": 2}, "group": "TR süreler"}
+{"input": "rapor yaz 3 saat cumaya kadar", "now": "2026-10-23T10:00", "expect": {"title": "rapor yaz", "start": null, "estimate": 180, "deadline": "2026-10-30T23:59"}, "group": "TR süreler"}
+{"input": "15 dakika sonra çay", "now": "2026-10-23T10:00", "expect": {"title": "çay", "start": "2026-10-23T10:15", "allDay": false}, "group": "TR süreler"}
+{"input": "2 saat sonra ilaç", "now": "2026-10-23T10:00", "expect": {"title": "ilaç", "start": "2026-10-23T12:00"}, "group": "TR süreler"}
+{"input": "her gün su iç", "now": "2026-10-23T10:00", "expect": {"title": "su iç", "start": "2026-10-23T00:00", "allDay": true, "recurrence": "FREQ=DAILY"}, "group": "TR tekrar"}
+{"input": "her salı spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "start": "2026-10-27T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=TU"}, "group": "TR tekrar"}
+{"input": "her salı ve perşembe 18:00 spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "start": "2026-10-27T18:00", "recurrence": "FREQ=WEEKLY;BYDAY=TU,TH"}, "group": "TR tekrar"}
+{"input": "her pazartesi, çarşamba ve cuma 08:30 ders", "now": "2026-10-23T10:00", "expect": {"title": "ders", "start": "2026-10-26T08:30", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "TR tekrar"}
+{"input": "salıları yüzme", "now": "2026-10-23T10:00", "expect": {"title": "yüzme", "start": "2026-10-27T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=TU"}, "group": "TR tekrar"}
+{"input": "hafta içi her gün 7'de kalk", "now": "2026-10-23T10:00", "expect": {"title": "kalk", "start": "2026-10-26T07:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"}, "group": "TR tekrar"}
+{"input": "hafta sonları kahvaltı", "now": "2026-10-23T10:00", "expect": {"title": "kahvaltı", "start": "2026-10-24T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=SA,SU"}, "group": "TR tekrar"}
+{"input": "her hafta temizlik", "now": "2026-10-23T10:00", "expect": {"title": "temizlik", "start": "2026-10-23T00:00", "recurrence": "FREQ=WEEKLY"}, "group": "TR tekrar"}
+{"input": "her hafta cuma 17:00 rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2026-10-23T17:00", "recurrence": "FREQ=WEEKLY;BYDAY=FR"}, "group": "TR tekrar"}
+{"input": "her ay kira", "now": "2026-10-23T10:00", "expect": {"title": "kira", "recurrence": "FREQ=MONTHLY"}, "group": "TR tekrar"}
+{"input": "her ayın 15'i kira öde", "now": "2026-10-23T10:00", "expect": {"title": "kira öde", "start": "2026-11-15T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=15"}, "group": "TR tekrar"}
+{"input": "her ayın son günü rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2026-10-31T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=-1"}, "group": "TR tekrar"}
+{"input": "iki haftada bir pazartesi toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-26T00:00", "recurrence": "FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"}, "group": "TR tekrar"}
+{"input": "her sabah 7'de koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "start": "2026-10-24T07:00", "recurrence": "FREQ=DAILY"}, "group": "TR tekrar"}
+{"input": "akşamları 8'de yürüyüş", "now": "2026-10-23T10:00", "expect": {"title": "yürüyüş", "start": "2026-10-23T20:00", "recurrence": "FREQ=DAILY"}, "group": "TR tekrar"}
+{"input": "gün aşırı koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "TR tekrar"}
+{"input": "3 günde bir sulama", "now": "2026-10-23T10:00", "expect": {"title": "sulama", "recurrence": "FREQ=DAILY;INTERVAL=3"}, "group": "TR tekrar"}
+{"input": "her yıl 12 mart doğum günü", "now": "2026-10-23T10:00", "expect": {"title": "doğum günü", "start": "2027-03-12T00:00", "recurrence": "FREQ=YEARLY"}, "group": "TR tekrar"}
+{"input": "acil fatura öde", "now": "2026-10-23T10:00", "expect": {"title": "fatura öde", "priority": 3}, "group": "TR öncelik"}
+{"input": "çok önemli vergi beyannamesi", "now": "2026-10-23T10:00", "expect": {"title": "vergi beyannamesi", "priority": 3}, "group": "TR öncelik"}
+{"input": "önemli müşteri ara", "now": "2026-10-23T10:00", "expect": {"title": "müşteri ara", "priority": 2}, "group": "TR öncelik"}
+{"input": "fatura öde !", "now": "2026-10-23T10:00", "expect": {"title": "fatura öde", "priority": 1}, "group": "TR öncelik"}
+{"input": "fatura öde !!!", "now": "2026-10-23T10:00", "expect": {"title": "fatura öde", "priority": 3}, "group": "TR öncelik"}
+{"input": "ödev!!", "now": "2026-10-23T10:00", "expect": {"title": "ödev", "priority": 2}, "group": "TR öncelik"}
+{"input": "düşük öncelikli dolap düzenle", "now": "2026-10-23T10:00", "expect": {"title": "dolap düzenle", "priority": 1}, "group": "TR öncelik"}
+{"input": "kitap oku", "now": "2026-10-23T10:00", "expect": {"title": "kitap oku", "start": null, "priority": 0}, "group": "TR öncelik"}
+{"input": "market: süt, ekmek, yumurta", "now": "2026-10-23T10:00", "expect": {"title": "market", "subtasks": ["süt", "ekmek", "yumurta"]}, "group": "TR alt görevler"}
+{"input": "yarın market: süt, ekmek ve yumurta", "now": "2026-10-23T10:00", "expect": {"title": "market", "start": "2026-10-24T00:00", "subtasks": ["süt", "ekmek", "yumurta"]}, "group": "TR alt görevler"}
+{"input": "Not: tek öğe", "now": "2026-10-23T10:00", "expect": {"subtasks": []}, "group": "TR alt görevler"}
+{"input": "toplantı saat 15:00'te", "now": "2026-10-23T10:00", "expect": {"title": "toplantı"}, "group": "TR başlık temizliği"}
+{"input": "çöpü at 9'da", "now": "2026-10-23T10:00", "expect": {"title": "çöpü at", "start": "2026-10-24T09:00"}, "group": "TR başlık temizliği"}
+{"input": "arabayı sat yarın", "now": "2026-10-23T10:00", "expect": {"title": "arabayı sat", "start": "2026-10-24T00:00"}, "group": "TR başlık temizliği"}
+{"input": "- yarın 10:00 sunum", "now": "2026-10-23T10:00", "expect": {"title": "sunum", "start": "2026-10-24T10:00"}, "group": "TR başlık temizliği"}
+{"input": "Proje Toplantısı yarın 14:00", "now": "2026-10-23T10:00", "expect": {"title": "Proje Toplantısı"}, "group": "TR başlık temizliği"}
+{"input": "yarın, 15:00, ekip toplantısı", "now": "2026-10-23T10:00", "expect": {"title": "ekip toplantısı"}, "group": "TR başlık temizliği"}
+{"input": "İzmir'e git yarın", "now": "2026-10-23T10:00", "expect": {"title": "İzmir'e git", "start": "2026-10-24T00:00"}, "group": "TR başlık temizliği"}
+{"input": "kimya ödevi (yarın)", "now": "2026-10-23T10:00", "expect": {"title": "kimya ödevi"}, "group": "TR başlık temizliği"}
+{"input": "her ayın 10da fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "start": "2026-11-10T00:00", "allDay": true, "recurrence": "FREQ=MONTHLY;BYMONTHDAY=10"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 5de kira", "now": "2026-10-23T10:00", "expect": {"title": "kira", "start": "2026-11-05T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=5"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "ocak 1de bayram", "now": "2026-10-23T10:00", "expect": {"title": "bayram", "start": "2027-01-01T00:00"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "ayın 25te rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2026-10-25T00:00"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 6sında fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "start": "2026-11-06T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=6"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 9unda su", "now": "2026-10-23T10:00", "expect": {"title": "su", "start": "2026-11-09T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=9"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "ayın 30'una rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2026-10-30T00:00"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "ayın 30'una kadar ödev", "now": "2026-10-23T10:00", "expect": {"title": "ödev", "start": null, "deadline": "2026-10-30T23:59"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 15ini işaretle", "now": "2026-10-23T10:00", "expect": {"title": "işaretle", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=15"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 27 sinde fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "start": "2026-10-27T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=27"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 20 si kira", "now": "2026-10-23T10:00", "expect": {"title": "kira", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=20"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 1.inde aidat", "now": "2026-10-23T10:00", "expect": {"title": "aidat", "start": "2026-11-01T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın birini kira", "now": "2026-10-23T10:00", "expect": {"title": "kira", "start": "2026-11-01T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın on beşinde maaş", "now": "2026-10-23T10:00", "expect": {"title": "maaş", "start": "2026-11-15T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=15"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın yirmi beşinde x", "now": "2026-10-23T10:00", "expect": {"title": "x", "start": "2026-10-25T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=25"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ay başı rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2026-11-01T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her aybaşı kira", "now": "2026-10-23T10:00", "expect": {"title": "kira", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın sonunda yedek al", "now": "2026-10-23T10:00", "expect": {"title": "yedek al", "start": "2026-10-31T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=-1"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın ortası toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-11-15T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=15"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 1 ve 15inde maaş", "now": "2026-10-23T10:00", "expect": {"title": "maaş", "start": "2026-11-01T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1,15"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 1'i ve 15'i x", "now": "2026-10-23T10:00", "expect": {"title": "x", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1,15"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "aylık 15inde ödeme", "now": "2026-10-23T10:00", "expect": {"title": "ödeme", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=15"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "her ayın 15'i saat 10da x", "now": "2026-10-23T10:00", "expect": {"title": "x", "start": "2026-11-15T10:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=15"}, "group": "TR ay günü yazımları (gündelik)"}
+{"input": "ayın 1i ile 15i arasında fatura öde", "now": "2026-10-23T10:00", "expect": {"title": "fatura öde", "start": null, "deadline": "2026-11-15T23:59", "notBefore": "2026-11-01T00:00", "recurrence": null}, "group": "TR tarih aralığı"}
+{"input": "ayın 1-15 arası fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "start": null, "deadline": "2026-11-15T23:59"}, "group": "TR tarih aralığı"}
+{"input": "ayın 1'inden 15'ine kadar aidat", "now": "2026-10-23T10:00", "expect": {"title": "aidat", "start": null, "notBefore": "2026-11-01T00:00"}, "group": "TR tarih aralığı"}
+{"input": "ayın 20-28 arası rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": null, "deadline": "2026-10-28T23:59", "notBefore": null}, "group": "TR tarih aralığı"}
+{"input": "her ayın 1-15 arası 20:00 fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "start": "2026-11-01T20:00", "deadline": "2026-11-15T23:59", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1"}, "group": "TR tarih aralığı"}
+{"input": "her ayın 1-15 arası fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "start": "2026-11-01T00:00", "deadline": "2026-11-15T23:59", "notBefore": "2026-11-01T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1"}, "group": "TR tarih aralığı"}
+{"input": "her ayın 20-28 arası aidat", "now": "2026-10-23T10:00", "expect": {"title": "aidat", "start": "2026-10-20T00:00", "deadline": "2026-10-28T23:59", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=20"}, "group": "TR tarih aralığı"}
+{"input": "pazartesiden cumaya kadar rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": null, "deadline": "2026-10-30T23:59", "notBefore": "2026-10-26T00:00"}, "group": "TR tarih aralığı"}
+{"input": "yarından salıya kadar sunum", "now": "2026-10-23T10:00", "expect": {"title": "sunum", "start": null, "deadline": "2026-10-27T23:59", "notBefore": "2026-10-24T00:00"}, "group": "TR tarih aralığı"}
+{"input": "15 kasımdan 20 kasıma kadar proje", "now": "2026-10-23T10:00", "expect": {"title": "proje", "start": null, "deadline": "2026-11-20T23:59", "notBefore": "2026-11-15T00:00"}, "group": "TR tarih aralığı"}
+{"input": "bu hafta içinde rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": null, "deadline": "2026-10-25T23:59", "recurrence": null}, "group": "TR tarih aralığı"}
+{"input": "hafta içi spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "recurrence": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"}, "group": "TR tarih aralığı"}
+{"input": "ocak boyunca spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "start": null, "deadline": "2027-01-31T23:59", "notBefore": "2027-01-01T00:00"}, "group": "TR tarih aralığı"}
+{"input": "ay boyunca kitap oku", "now": "2026-10-23T10:00", "expect": {"title": "kitap oku", "start": null, "deadline": "2026-10-31T23:59", "notBefore": null}, "group": "TR tarih aralığı"}
+{"input": "15-20 kasım tatil", "now": "2026-10-23T10:00", "expect": {"title": "tatil", "start": "2026-11-15T00:00", "end": "2026-11-20T00:00", "allDay": true, "deadline": null}, "group": "TR tarih aralığı"}
+{"input": "15 kasım ile 20 kasım arasında tatil", "now": "2026-10-23T10:00", "expect": {"title": "tatil", "start": "2026-11-15T00:00", "end": "2026-11-20T00:00", "allDay": true}, "group": "TR tarih aralığı"}
+{"input": "1 ocak - 10 ocak kamp", "now": "2026-10-23T10:00", "expect": {"title": "kamp", "start": "2027-01-01T00:00", "end": "2027-01-10T00:00", "allDay": true}, "group": "TR tarih aralığı"}
+{"input": "20-25 ekim staj", "now": "2026-10-23T10:00", "expect": {"title": "staj", "start": "2026-10-20T00:00", "end": "2026-10-25T00:00"}, "group": "TR tarih aralığı"}
+{"input": "her ayın 1 ve 15inde maaş", "now": "2026-10-23T10:00", "expect": {"title": "maaş", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1,15"}, "group": "TR tarih aralığı"}
+{"input": "2 günde 1 x işi", "now": "2026-10-23T10:00", "expect": {"title": "x işi", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "2 günde 1 ilaç iç", "now": "2026-10-23T10:00", "expect": {"title": "ilaç iç", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "2 günde bir ilaç", "now": "2026-10-23T10:00", "expect": {"title": "ilaç", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "iki günde bir ilaç", "now": "2026-10-23T10:00", "expect": {"title": "ilaç", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "her 2 günde 1 koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "2 günde 1 kez koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "2 günde bir kere koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "2 günde 1 defa koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "2 günde 1 sefer koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde 1"}
+{"input": "3 haftada 1 saç", "now": "2026-10-23T10:00", "expect": {"title": "saç", "recurrence": "FREQ=WEEKLY;INTERVAL=3"}, "group": "oran: N günde 1"}
+{"input": "6 ayda 1 diş kontrolü", "now": "2026-10-23T10:00", "expect": {"title": "diş kontrolü", "recurrence": "FREQ=MONTHLY;INTERVAL=6"}, "group": "oran: N günde 1"}
+{"input": "haftada 1 çamaşır", "now": "2026-10-23T10:00", "expect": {"title": "çamaşır", "recurrence": "FREQ=WEEKLY"}, "group": "oran: N günde 1"}
+{"input": "ayda 1 fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "recurrence": "FREQ=MONTHLY"}, "group": "oran: N günde 1"}
+{"input": "yılda 1 muayene", "now": "2026-10-23T10:00", "expect": {"title": "muayene", "recurrence": "FREQ=YEARLY"}, "group": "oran: N günde 1"}
+{"input": "senede 1 muayene", "now": "2026-10-23T10:00", "expect": {"title": "muayene", "recurrence": "FREQ=YEARLY"}, "group": "oran: N günde 1"}
+{"input": "günde 1 vitamin", "now": "2026-10-23T10:00", "expect": {"title": "vitamin", "recurrence": "FREQ=DAILY"}, "group": "oran: N günde 1"}
+{"input": "6 günde 2 koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=3"}, "group": "oran: N günde M"}
+{"input": "6 günde 2 kez koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=3"}, "group": "oran: N günde M"}
+{"input": "altı günde iki koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=3"}, "group": "oran: N günde M"}
+{"input": "10 günde 5 kez esneme", "now": "2026-10-23T10:00", "expect": {"title": "esneme", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: N günde M"}
+{"input": "haftada 3 spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "oran: N günde M"}
+{"input": "haftada 3 gün spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "oran: N günde M"}
+{"input": "haftada 2 kere yüzme", "now": "2026-10-23T10:00", "expect": {"title": "yüzme", "recurrence": "FREQ=WEEKLY;BYDAY=MO,TH"}, "group": "oran: N günde M"}
+{"input": "haftada 5 gün yürüyüş", "now": "2026-10-23T10:00", "expect": {"title": "yürüyüş", "recurrence": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"}, "group": "oran: N günde M"}
+{"input": "haftada 7 gün kitap", "now": "2026-10-23T10:00", "expect": {"title": "kitap", "recurrence": "FREQ=DAILY"}, "group": "oran: N günde M"}
+{"input": "2 haftada 2 kez toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "recurrence": "FREQ=WEEKLY"}, "group": "oran: N günde M"}
+{"input": "4 haftada 2 kez toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "recurrence": "FREQ=WEEKLY;INTERVAL=2"}, "group": "oran: N günde M"}
+{"input": "ayda 2 temizlik", "now": "2026-10-23T10:00", "expect": {"title": "temizlik", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1,15"}, "group": "oran: N günde M"}
+{"input": "ayda 3 kez kontrol", "now": "2026-10-23T10:00", "expect": {"title": "kontrol", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1,11,21"}, "group": "oran: N günde M"}
+{"input": "6 ayda 2 bakım", "now": "2026-10-23T10:00", "expect": {"title": "bakım", "recurrence": "FREQ=MONTHLY;INTERVAL=3"}, "group": "oran: N günde M"}
+{"input": "yılda 4 bakım", "now": "2026-10-23T10:00", "expect": {"title": "bakım", "recurrence": "FREQ=MONTHLY;INTERVAL=3"}, "group": "oran: N günde M"}
+{"input": "yılda 2 kez muayene", "now": "2026-10-23T10:00", "expect": {"title": "muayene", "recurrence": "FREQ=MONTHLY;INTERVAL=6"}, "group": "oran: N günde M"}
+{"input": "2 güne 1 koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 güne bir koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 gunde 1 kosu", "now": "2026-10-23T10:00", "expect": {"title": "kosu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2günde 1 koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 günde1 koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 gün de 1 koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 günde bi koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 GÜNDE 1 Koşu", "now": "2026-10-23T10:00", "expect": {"title": "Koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 gün arayla koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "iki gün arayla koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "3 günlük aralarla sulama", "now": "2026-10-23T10:00", "expect": {"title": "sulama", "recurrence": "FREQ=DAILY;INTERVAL=3"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 hafta arayla toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "recurrence": "FREQ=WEEKLY;INTERVAL=2"}, "group": "oran: yazım çeşitleri ve yanlışları"}
+{"input": "2 günde 1 saat ders çalış", "now": "2026-10-23T10:00", "expect": {"title": "ders çalış", "estimate": 60, "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: başka kurallarla çakışma"}
+{"input": "2 günde bir saat ders", "now": "2026-10-23T10:00", "expect": {"title": "ders", "estimate": 60, "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: başka kurallarla çakışma"}
+{"input": "2 günde 1 15te koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "start": "2026-10-23T15:00", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: başka kurallarla çakışma"}
+{"input": "2 günde 1 saat 18:00'de koşu", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "start": "2026-10-23T18:00", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: başka kurallarla çakışma"}
+{"input": "2 günde 1 koşu yarın 18:00", "now": "2026-10-23T10:00", "expect": {"title": "koşu", "start": "2026-10-24T18:00", "recurrence": "FREQ=DAILY;INTERVAL=2"}, "group": "oran: başka kurallarla çakışma"}
+{"input": "2 haftada 1 toplantı pazartesi", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "recurrence": "FREQ=WEEKLY;INTERVAL=2;BYDAY=MO"}, "group": "oran: başka kurallarla çakışma"}
+{"input": "3 ayda 2 kilo ver", "now": "2026-10-23T10:00", "expect": {"recurrence": null}, "group": "oran: başka kurallarla çakışma"}
+{"input": "2 haftada 5 km koşu", "now": "2026-10-23T10:00", "expect": {"recurrence": null}, "group": "oran: başka kurallarla çakışma"}
+{"input": "haftaya 1'de toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-10-26T13:00", "recurrence": null}, "group": "oran: başka kurallarla çakışma"}
+{"input": "her ayın 1i fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=1"}, "group": "oran: başka kurallarla çakışma"}
+{"input": "her ayın 2si kira", "now": "2026-10-23T10:00", "expect": {"title": "kira", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=2"}, "group": "oran: başka kurallarla çakışma"}
+{"input": "12.11 saat 14 randevu", "now": "2026-10-23T10:00", "expect": {"title": "randevu", "start": "2026-11-12T14:00", "estimate": null}, "group": "oran: başka kurallarla çakışma"}
+{"input": "1,5 saat ders", "now": "2026-10-23T10:00", "expect": {"title": "ders", "estimate": 90}, "group": "oran: başka kurallarla çakışma"}
+{"input": "2 günde bitir rapor", "now": "2026-10-23T10:00", "expect": {"recurrence": null}, "group": "oran: başka kurallarla çakışma"}
+{"input": "akşam yürüyüş", "now": "2026-10-23T22:30", "expect": {"start": "2026-10-24T19:00"}, "group": "geç akşam (Cuma 22:30)"}
+{"input": "15:00 kahve", "now": "2026-10-23T22:30", "expect": {"start": "2026-10-24T15:00"}, "group": "geç akşam (Cuma 22:30)"}
+{"input": "23:30 film", "now": "2026-10-23T22:30", "expect": {"start": "2026-10-23T23:30"}, "group": "geç akşam (Cuma 22:30)"}
+{"input": "bugün 15:00 toplantı", "now": "2026-10-23T22:30", "expect": {"start": "2026-10-23T15:00"}, "group": "geç akşam (Cuma 22:30)"}
+{"input": "her gün 21:00 ilaç", "now": "2026-10-23T22:30", "expect": {"start": "2026-10-24T21:00", "recurrence": "FREQ=DAILY"}, "group": "geç akşam (Cuma 22:30)"}
+{"input": "cuma 23:00 parti", "now": "2026-10-23T22:30", "expect": {"start": "2026-10-23T23:00"}, "group": "geç akşam (Cuma 22:30)"}
+{"input": "cuma 21:00 parti", "now": "2026-10-23T22:30", "expect": {"start": "2026-10-30T21:00"}, "group": "geç akşam (Cuma 22:30)"}
+{"input": "gece 11 film", "now": "2026-10-23T22:30", "expect": {"start": "2026-10-23T23:00"}, "group": "geç akşam (Cuma 22:30)"}
+{"input": "yarın tatil", "now": "2026-12-31T15:00", "expect": {"start": "2027-01-01T00:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "5 ocak sınav", "now": "2026-12-31T15:00", "expect": {"start": "2027-01-05T00:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "12.03 vize", "now": "2026-12-31T15:00", "expect": {"start": "2027-03-12T00:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "31 aralık parti", "now": "2026-12-31T15:00", "expect": {"start": "2026-12-31T00:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "haftaya toplantı", "now": "2026-12-31T15:00", "expect": {"start": "2027-01-04T00:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "her ayın 15'i kira", "now": "2026-12-31T15:00", "expect": {"start": "2027-01-15T00:00", "recurrence": "FREQ=MONTHLY;BYMONTHDAY=15"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "ay sonuna kadar rapor", "now": "2026-12-31T15:00", "expect": {"deadline": "2026-12-31T23:59"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "3 gün sonra kontrol", "now": "2026-12-31T15:00", "expect": {"start": "2027-01-03T00:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "gelecek ay plan", "now": "2026-12-31T15:00", "expect": {"start": "2027-01-01T00:00"}, "group": "yıl sonu (Perşembe 31 Aralık 15:00)"}
+{"input": "gelecek cuma demo", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-23T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "haftaya cuma demo", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-30T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "bu cuma demo", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-23T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "cuma demo", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-23T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "pazartesi 10:00 toplantı", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-19T10:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "pazartesi 08:00 toplantı", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-26T08:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "hafta sonu piknik", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-24T00:00"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "her pazartesi 10:00 ekip", "now": "2026-10-19T09:00", "expect": {"start": "2026-10-19T10:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO"}, "group": "pazartesi (19 Ekim 09:00): next vs haftaya"}
+{"input": "hafta sonu piknik", "now": "2026-10-25T12:00", "expect": {"start": "2026-10-25T00:00"}, "group": "pazar (25 Ekim 12:00)"}
+{"input": "haftaya pazartesi", "now": "2026-10-25T12:00", "expect": {"start": "2026-10-26T00:00"}, "group": "pazar (25 Ekim 12:00)"}
+{"input": "bu pazartesi", "now": "2026-10-25T12:00", "expect": {"start": "2026-10-26T00:00"}, "group": "pazar (25 Ekim 12:00)"}

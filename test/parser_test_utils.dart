@@ -42,6 +42,37 @@ class Case {
     this.now,
   });
 
+  /// `data/*.jsonl` satırından: yalnızca `expect` içinde olan alanlar
+  /// denetlenir. Tarihler yerel `YYYY-MM-DDTHH:MM`, süreler dakika.
+  factory Case.fromJson(Map<String, Object?> j) {
+    final e = (j['expect']! as Map).cast<String, Object?>();
+    Object? at(String k) =>
+        !e.containsKey(k)
+            ? _unset
+            : (e[k] == null ? null : DateTime.parse(e[k]! as String));
+    Object? mins(String k) =>
+        !e.containsKey(k)
+            ? _unset
+            : (e[k] == null ? null : Duration(minutes: e[k]! as int));
+    Object? raw(String k) => e.containsKey(k) ? e[k] : _unset;
+    final subtasks = raw('subtasks');
+    return Case(
+      j['input']! as String,
+      title: raw('title'),
+      start: at('start'),
+      end: at('end'),
+      allDay: raw('allDay'),
+      duration: mins('duration'),
+      estimate: mins('estimate'),
+      deadline: at('deadline'),
+      notBefore: at('notBefore'),
+      rrule: raw('recurrence'),
+      priority: raw('priority'),
+      subtasks: subtasks is List ? subtasks.cast<String>() : subtasks,
+      now: DateTime.parse(j['now']! as String),
+    );
+  }
+
   final String input;
   final Object? title;
   final Object? start;
