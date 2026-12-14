@@ -1,3 +1,10 @@
+## 0.3.2
+
+- **Day of month without `ayın`.** `15 inde bilet al`, `15'inde`, `2 si kira öde`, `2'si`,
+  `10unda`, `3 ünde`, `15ine kadar` are read as that day of the month (next occurrence).
+  A possessive suffix is required, so `15te` stays a time; genitive phrases like
+  `kitabın 15inde` and counts (`2si 3 tane`) are left alone.
+
 ## 0.3.1
 
 - **Weekday lists without separators.** `her hafta pazartesi çarşamba cuma`, `her pazartesi

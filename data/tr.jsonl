@@ -273,3 +273,16 @@
 {"input": "pzt çrş cuma ödev", "now": "2026-10-23T10:00", "expect": {"title": "ödev", "start": "2026-10-23T00:00", "recurrence": "FREQ=WEEKLY;BYDAY=MO,WE,FR"}, "group": "TR tekrar: gün listesi"}
 {"input": "cuma cumartesi tatil", "now": "2026-10-23T10:00", "expect": {"recurrence": null}, "group": "TR tekrar: gün listesi"}
 {"input": "cuma ve pazartesi arası izin", "now": "2026-10-23T10:00", "expect": {"recurrence": null}, "group": "TR tekrar: gün listesi"}
+{"input": "15 inde bilet al", "now": "2026-10-23T10:00", "expect": {"title": "bilet al", "start": "2026-11-15T00:00", "allDay": true}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "15'inde bilet al", "now": "2026-10-23T10:00", "expect": {"title": "bilet al", "start": "2026-11-15T00:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "25inde bilet al", "now": "2026-10-23T10:00", "expect": {"title": "bilet al", "start": "2026-10-25T00:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "2 si kira öde", "now": "2026-10-23T10:00", "expect": {"title": "kira öde", "start": "2026-11-02T00:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "2'si kira öde", "now": "2026-10-23T10:00", "expect": {"title": "kira öde", "start": "2026-11-02T00:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "2sinde fatura", "now": "2026-10-23T10:00", "expect": {"title": "fatura", "start": "2026-11-02T00:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "10 unda toplantı", "now": "2026-10-23T10:00", "expect": {"title": "toplantı", "start": "2026-11-10T00:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "30 unda rapor", "now": "2026-10-23T10:00", "expect": {"title": "rapor", "start": "2026-10-30T00:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "3 ünde spor", "now": "2026-10-23T10:00", "expect": {"title": "spor", "start": "2026-11-03T00:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "15ine kadar ödev", "now": "2026-10-23T10:00", "expect": {"title": "ödev", "start": null, "deadline": "2026-11-15T23:59"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "15 inde saat 10da dişçi", "now": "2026-10-23T10:00", "expect": {"title": "dişçi", "start": "2026-11-15T10:00", "allDay": false}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "15te dişçi", "now": "2026-10-23T10:00", "expect": {"title": "dişçi", "start": "2026-10-23T15:00"}, "group": "TR ay günü (ayın olmadan)"}
+{"input": "kitabın 15 inde not al", "now": "2026-10-23T10:00", "expect": {"title": "kitabın 15 inde not al", "start": null}, "group": "TR ay günü (ayın olmadan)"}

@@ -123,7 +123,9 @@ final RegExp _firstDigit = RegExp(r'\d');
 final RegExp _spaces = RegExp(r'\s+');
 final RegExp _ordinal = RegExp(r'\d(?:st|nd|rd|th)');
 final RegExp _betweenAfter = RegExp(r'^\s+(?:arasi|arasinda|between)(?![a-z])');
-final RegExp _timeAfter = RegExp(r'^\s+(?:saat\s+)?\d{1,2}(?:[:.]\d{2}|\s*[ap]\.?m)?(?![\d])');
+final RegExp _timeAfter = RegExp(
+  r'^\s+(?:saat\s+)?\d{1,2}(?:[:.]\d{2}|\s*[ap]\.?m)?(?![\d])',
+);
 
 // --- Yardımcılar ----------------------------------------------------------
 
@@ -697,8 +699,7 @@ final List<Rule> rules = [
       if (days.length < 2 || days.length == 2 && !_timeAfter.hasMatch(rest)) {
         return null;
       }
-      return _recurTok(m, Recur('WEEKLY', byDay: days.toList()))
-        ..penalty = 0.1;
+      return _recurTok(m, Recur('WEEKLY', byDay: days.toList()))..penalty = 0.1;
     },
   ),
   // Tekrar: "her sabah", "every evening", "akşamları", "mornings".
@@ -743,6 +744,23 @@ final List<Rule> rules = [
     final d = _domValue(_domScan.firstMatch(m.namedGroup('d')!)![0]!);
     if (d == null) return null;
     return _tok(m, SpanKind.date)..date = DayOfMonthDate(d);
+  }),
+  // "ayın" olmadan iyelikli ay günü: "15 inde bilet al", "2'si kira",
+  // "10unda toplantı", "20 sinde". İyelik eki şart (yalın "15te" saat
+  // kalır); boşluklu yazımda "si/su" ya da "in/un + hal" gerekir ("15 i"
+  // tek başına sayılmaz). "kitabın 15inde" gibi tamlamalar elenir.
+  Rule(r"(?<![\d.,:/'])\b(?<d>\d{1,2})(?:[.']?s?[iu]|\s(?:s[iu]|[iu](?=n)))"
+      r"(?:n(?:den|dan|de|da|e|a|i|u))?(?![a-z\d])"
+      r"(?!\s*(?:tane|adet|kisi|sayfa|kez|kere|defa|dakika|dk|gun"
+      r"|hafta|ay|yil|tl|lira|kg|km)(?![a-z]))", (m, lang) {
+    final before = m.input.substring(0, m.start).trimRight();
+    final prev = RegExp(r'([a-z]+)$').firstMatch(before)?[1];
+    if (prev != null &&
+        prev != 'her' &&
+        RegExp(r'(?:[iu]n|nin|nun)$').hasMatch(prev)) {
+      return null;
+    }
+    return _dayOfMonth(m);
   }),
   // "ocak 1de", "mart 15'inde" (ay adı önce).
   Rule(
