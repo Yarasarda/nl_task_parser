@@ -19,6 +19,9 @@ Type a plan the way you would say it, get a structured task back:
 No network, no model, no dependencies. It is fast enough to run on every keystroke, and it tells you
 *which characters* it recognised, so a text field can highlight them live.
 
+It is the parser behind **Jotslot** (Turkish: **Yazıver**), a planner for Android that runs entirely on the
+phone: [see it in a real app on Google Play](https://play.google.com/store/apps/details?id=com.yarasa.yaziver).
+
 ## Features
 
 - **Dates:** relative (`yarın`, `öbür gün`, `tomorrow`, `in 3 days`), weekdays (`pazartesi`, `Sal`, `friday`),
@@ -137,8 +140,8 @@ bağımlılığı yoktur.
 Testlerdeki 410 vaka (288 Türkçe, 122 İngilizce cümle ve beklenen sonuç) [`data/`](data/) altında
 JSON Lines olarak duruyor; başka ayrıştırıcıları ya da dil modellerini sınamak için kullanılabilir.
 
-Tamamen yerel çalışan planlayıcı uygulamam Plan'ın ayrıştırıcısından ayrılmıştır. Kaynak koddaki belge
-yorumları Türkçedir.
+Tamamen yerel çalışan planlayıcı uygulamam [Yazıver](https://play.google.com/store/apps/details?id=com.yarasa.yaziver)'in
+ayrıştırıcısından ayrılmıştır. Kaynak koddaki belge yorumları Türkçedir.
 
 ## License
 
